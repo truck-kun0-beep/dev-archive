@@ -1,0 +1,913 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
+:root {
+  --bg:        #0A0A0A;   /* Page background — warm off-white */
+  --ink:       #FFFFFF;   /* Main text colour — near black */
+  --ink-muted: #ff9f43;   /* Secondary text — grey */
+  --accent:    #FF6A00;   /* Highlight colour — terracotta red */
+  --line:      #FF6A00;   /* Border / divider colour */
+  --card-bg:   #111111;   /* Card background — slightly darker than page */
+  --tag-bg:    #B31217;   /* Tag background — even slightly darker */
+}
+
+
+
+/* Apply box-sizing to ALL elements.
+   This makes widths/padding easier to reason about. */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;    /* Remove default spacing around elements */
+  padding: 0;   /* Remove default inner spacing */
+}
+
+/* Smooth scrolling when clicking nav links */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Body = the whole visible page */
+body {
+  font-family: 'Poppins', sans-serif; /* Our custom sans-serif font */
+  background: var(--bg);             /* Use the warm off-white background */
+  color: var(--ink);                 /* Default text colour */
+  font-size: 14px;                   /* Base font size */
+  line-height: 1.7;                  /* Space between lines (comfortable reading) */
+  overflow-x: hidden;
+  margin: 0;
+  position: relative;
+}
+
+.bg-image {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 370vh;
+  width: 100vw;
+  z-index: 0;
+  opacity: 0.25;
+  filter: grayscale(40%) contrast(1.2) brightness(0.8);
+  pointer-events: none;
+  object-fit: cover;
+  object-position: center top;
+}
+.bg-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: 
+    linear-gradient(to right, #0A0A0A 0%, rgba(10,10,10,0.3) 35%, rgba(10,10,10,0.3) 65%, #0A0A0A 100%),
+    linear-gradient(to bottom, rgba(10,10,10,0.5) 0%, transparent 20%, transparent 65%, #0A0A0A 100%);
+}
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.035;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+  animation: grainShift 0.8s steps(1) infinite;
+}
+
+@keyframes grainShift {
+  0%   { background-position: 0 0; }
+  10%  { background-position: -5% -10%; }
+  20%  { background-position: -15% 5%; }
+  30%  { background-position: 7% -25%; }
+  40%  { background-position: -5% 25%; }
+  50%  { background-position: -15% 10%; }
+  60%  { background-position: 15% 0%; }
+  70%  { background-position: 0% 15%; }
+  80%  { background-position: 3% 35%; }
+  90%  { background-position: -10% 10%; }
+  100% { background-position: 0 0; }
+}
+/* =============================================
+   3. NAVIGATION BAR
+   =============================================
+   Fixed bar that stays at the top while scrolling.
+   ============================================= */
+
+nav {
+  position: fixed;    /* Stays in place while scrolling */
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;       /* Make sure it appears on top of everything */
+
+  display: flex;                    /* Put logo and links side by side */
+  justify-content: space-between;   /* Logo on left, links on right */
+  align-items: center;              /* Vertically center them */
+
+  padding: 20px 60px;               /* Space inside the nav bar */
+  background: var(--bg);            /* Same colour as page (no contrast) */
+  border-bottom: 1px solid var(--line); /* Thin line separator */
+
+  /* Start invisible, then fade in (see animation section) */
+  opacity: 0;
+  animation: fadeDown 0.6s 0.1s ease forwards;
+}
+
+/* The logo / name on the left */
+.nav-logo {
+  font-family: 'Fraunces', serif; /* Elegant serif font for branding */
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;          /* Remove underline from the link */
+  letter-spacing: -0.02em;
+}
+.nav-logo {
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.nav-logo::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #B31217;
+  transition: width 0.3s ease;
+}
+
+.nav-logo:hover {
+  color: #B31217;
+}
+
+.nav-logo:hover::after {
+  width: 100%;
+}
+
+/* The <ul> list of nav links */
+.nav-links {
+  
+  display: flex;      /* Put links side by side */
+  gap: 36px;          /* Space between each link */
+  list-style: none;   /* Remove bullet points */
+}
+
+/* Individual nav link styles */
+.nav-links a {
+  font-family: 'Bebas Neue', sans-serif;
+  color: var(--ink-muted);         /* Grey colour by default */
+  text-decoration: none;
+  font-size: 18px;
+  letter-spacing: 1px;          /* Space out letters slightly */
+  text-transform: uppercase;        /* ALL CAPS */
+  transition: color 0.2s, all 0.3s ease;
+  display: inline-block;        /* Smooth colour change on hover */
+}
+
+/* When you hover over a nav link */
+.nav-links a:hover {
+  color: var(--accent);
+  transform: scale(1.2);
+}
+
+
+/* =============================================
+   4. HERO SECTION
+   =============================================
+   The big intro at the top of the page.
+   Fills the full screen height.
+   ============================================= */
+
+.hero {
+  min-height: 100vh;    /* At least full screen tall */
+  display: flex;
+  flex-direction: column;   /* Stack children top to bottom */
+  justify-content: center;  /* Vertically center the content */
+
+  padding: 120px 60px 80px; /* Top | Left-Right | Bottom spacing */
+  max-width: 1100px;         /* Don't let it stretch too wide */
+  margin: 0 auto;            /* Center the hero on the page */
+}
+
+/* Small label above the name (e.g. "Full-Stack Developer") */
+.hero-label {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);       /* Red colour */
+  margin-bottom: 28px;
+
+  opacity: 0;
+  animation: fadeUp 0.7s 0.3s ease forwards;
+}
+
+/* Your big name heading */
+.hero-name {
+  font-family: 'Bebas Neue', sans-serif; /* Sans-serif display font */
+  /* clamp(min, preferred, max) — fluid font size that scales with screen */
+  font-size: clamp(52px, 8vw, 96px);
+  font-weight: 300;
+  line-height: 1.0;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  margin-bottom: 33px;
+
+  opacity: 0;
+  animation: fadeUp 0.7s 0.45s ease forwards;
+}
+
+m {
+  color:var(--accent);
+}
+
+
+/* The short bio paragraph */
+.hero-bio {
+  max-width: 520px;        /* Keep the text narrow for easy reading */
+  color: var(--ink-muted); /* Grey */
+  font-size: 15px;
+  line-height: 1.8;
+  margin-bottom: 48px;
+
+  opacity: 0;
+  animation: fadeUp 0.7s 0.6s ease forwards;
+}
+
+/* Container holding the two buttons */
+.hero-cta {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+
+  opacity: 0;
+  animation: fadeUp 0.7s 0.75s ease forwards;
+}
+
+/* Solid dark button */
+.btn-primary {
+  background: var(--ink);      /* Dark background */
+  color: var(--bg);            /* Light text */
+  padding: 14px 32px;
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1px solid var(--ink);
+  transition: background 0.25s, color 0.25s; /* Smooth hover effect */
+  display: inline-block;       /* Allows padding to work on <a> tags */
+}
+
+.btn-primary:hover {
+  background: var(--accent);    /* Turn red on hover */
+  border-color: var(--accent);
+}
+
+/* Ghost (text-only) button */
+.btn-ghost {
+  color: var(--ink-muted);
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--line); /* Underline effect */
+  padding-bottom: 2px;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.btn-ghost:hover {
+  color: #B31217;
+  border-color: #B31217;
+}
+
+/* The "Scroll to explore" hint at the bottom of the hero */
+.hero-scroll {
+  margin-top: auto;    /* Push to the bottom of the hero */
+  padding-top: 60px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--ink-muted);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+
+  opacity: 0;
+  animation: fadeUp 0.7s 1s ease forwards;
+}
+
+/* The short horizontal line before "Scroll to explore" */
+.scroll-line {
+  width: 40px;
+  height: 1px;
+  background: var(--ink-muted);
+  transform-origin: left;
+  transform: scaleX(0);        /* Start at zero width */
+  animation: expandLine 1.2s 1.4s ease forwards; /* Animate to full width */
+}
+
+
+/* =============================================
+   5. SECTIONS (shared styles)
+   =============================================
+   All <section> elements share these styles.
+   ============================================= */
+
+section {
+  max-width: 1100px;  /* Max width for readability */
+  margin: 0 auto;     /* Center on page */
+  padding: 100px 60px;
+  border-top: 1px solid var(--line); /* Divider line between sections */
+}
+
+/* The "01 About Me" style heading at the top of each section */
+.section-header {
+  display: flex;
+  align-items: baseline; /* Align number and text on their baselines */
+  gap: 20px;
+  margin-bottom: 60px;
+}
+
+/* The number (01, 02, 03...) */
+.section-num {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 18px;
+  color: var(--accent); /* Red */
+  letter-spacing: 0.1em;
+}
+
+/* The section title text */
+.section-title {
+  font-family: 'Bebas Neue', sans-serif; /* Futuristic font for section titles */
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 300;
+  letter-spacing: 1px;
+  color: var(--ink);
+}
+
+
+/* =============================================
+   6. ABOUT SECTION
+   ============================================= */
+
+/* Two-column layout: text | stats */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* Two equal columns */
+  gap: 60px;
+  align-items: start; /* Align to the top */
+}
+
+/* The bio paragraphs */
+.about-text p {
+  color: var(--ink-muted);
+  margin-bottom: 20px;
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+/* 2x2 grid for the 4 stat cards */
+.about-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px; /* Very small gap between cards */
+}
+
+/* Individual stat card */
+.stat-card {
+  background: var(--card-bg);
+  padding: 28px 24px;
+}
+
+/* The big number in each stat card */
+.stat-num {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 40px;
+  font-weight: 300;
+  color: var(--ink);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+/* The label under the number */
+.stat-label {
+  font-size: 11px;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-top: 8px;
+}
+
+
+/* =============================================
+   7. EDUCATION SECTION
+   ============================================= */
+
+/* Stack education items vertically */
+.edu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px; /* Tiny gap between items */
+}
+
+/* Individual education item card */
+.edu-item {
+  background: var(--card-bg);
+  padding: 28px 32px;
+
+  /* Two columns: content | year */
+  display: grid;
+  grid-template-columns: 1fr auto; /* auto = just as wide as the year text */
+  align-items: start;
+  gap: 20px;
+
+  transition: background 0.2s; /* Smooth hover */
+}
+
+.edu-item:hover {
+  background: #1A1A1A; /* Slightly darker on hover */
+}
+
+/* The degree / course title */
+.edu-degree {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 19px;
+  font-weight: 400;
+  color: var(--ink);
+  margin-bottom: 4px;
+  letter-spacing: 2px;
+}
+
+/* The school / institution name */
+.edu-school {
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  color: var(--accent); /* Red */
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+
+/* Description text */
+.edu-desc {
+  font-size: 13px;
+  color: var(--ink-muted);
+  line-height: 1.7;
+}
+
+/* The year on the right */
+.edu-year {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 14px;
+  color: var(--ink-muted);
+  letter-spacing: 0.06em;
+  white-space: nowrap; /* Prevent year from wrapping to two lines */
+  padding-top: 4px;
+}
+
+
+/* =============================================
+   8. PROJECTS SECTION
+   ============================================= */
+
+/* 2-column card grid */
+.projects-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+}
+
+/* Individual project card */
+.project-card {
+  background: var(--card-bg);
+  padding: 36px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: background 0.2s;
+  cursor: pointer;
+}
+
+.project-card:hover {
+  background: #1A1A1A;
+}
+
+/* When you hover a card, the arrow moves */
+.project-card:hover .project-arrow {
+  transform: translate(4px, -4px); /* Move right and up */
+  color: var(--accent);
+}
+
+/* Top row inside a card: number + arrow */
+.project-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+/* The small number (001, 002...) */
+.project-num {
+  font-size: 11px;
+  color: var(--ink-muted);
+  letter-spacing: 0.08em;
+}
+
+/* The ↗ arrow icon */
+.project-arrow {
+  font-size: 18px;
+  color: var(--ink-muted);
+  transition: transform 0.2s, color 0.2s;
+  line-height: 1;
+}
+
+/* Project title */
+.project-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--ink);
+  letter-spacing: 2px;
+}
+
+/* Project description */
+.project-desc {
+  font-size: 13px;
+  color: var(--ink-muted);
+  line-height: 1.75;
+  flex: 1; /* Grow to fill space, pushing tags to bottom */
+}
+
+/* Row of technology tags */
+.project-tags {
+  display: flex;
+  flex-wrap: wrap; /* Wrap to next line if too many tags */
+  gap: 8px;
+  margin-top: 8px;
+}
+
+/* Individual technology tag pill */
+.tag {
+  background: var(--bg);
+  color: var(--accent);
+  font-size: 11px;
+  padding: 4px 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+
+/* =============================================
+   9. SKILLS SECTION
+   ============================================= */
+
+/* 3-column grid for skill groups */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 equal columns */
+  gap: 2px;
+}
+
+/* One group card (e.g. "Frontend") */
+.skill-group {
+  background: var(--card-bg);
+  padding: 32px 28px;
+}
+
+/* Group title (Frontend / Backend / Infrastructure) */
+.skill-group-title {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 20px;
+}
+
+/* Stack skills vertically */
+.skill-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* One skill row: name on left, dots on right */
+.skill-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line); /* Separator line */
+}
+
+/* Remove line from the last skill in each group */
+.skill-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+/* Skill name text */
+.skill-name {
+  font-size: 13px;
+  color: var(--ink);
+}
+
+/* Container for the dot rating */
+.skill-bar {
+  display: flex;
+  gap: 4px;
+}
+
+/* One circular dot */
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%; /* Makes it a circle */
+  background: var(--line); /* Empty = grey */
+}
+
+/* A filled dot (dark) */
+.dot.filled {
+  background: var(--ink);
+}
+
+/* An accent dot (red) — used for the "top" proficiency dots */
+.dot.filled.accent {
+  background: var(--accent);
+}
+
+
+/* =============================================
+   10. CONTACT SECTION
+   ============================================= */
+
+/* Two columns: tagline+links | availability card */
+.contact-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+
+/* The large quote text on the left */
+.contact-text {
+  font-family: 'Roboto', sans-serif;
+  font-size: clamp(24px, 3vw, 36px);
+  font-weight: 300;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+/* The italic red part of the quote */
+.contact-text em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+/* Container for contact links */
+.contact-links {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 40px;
+}
+
+/* One clickable contact row (email, GitHub, LinkedIn) */
+.contact-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+  color: var(--ink);
+  transition: color 0.2s;
+}
+
+.contact-link:hover {
+  color: var(--accent);
+}
+
+/* When hovering, the arrow moves diagonally */
+.contact-link:hover .link-arrow {
+  transform: translate(4px, -4px);
+}
+
+/* Small label above the link value (e.g. "Email") */
+.link-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-muted);
+  margin-bottom: 4px;
+}
+
+/* The actual link text (e.g. "alex@example.com") */
+.link-value {
+  font-size: 14px;
+}
+
+/* The ↗ arrow on the right */
+.link-arrow {
+  font-size: 16px;
+  transition: transform 0.2s;
+  color: var(--ink-muted);
+}
+
+/* The availability card on the right */
+.contact-form-note {
+  background: var(--card-bg);
+  padding: 32px;
+}
+
+/* "Currently Available" label */
+.form-note-title {
+
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 18px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+
+/* The note text */
+.form-note-text {
+  font-size: 13px;
+  color: var(--ink-muted);
+  line-height: 1.75;
+  margin-bottom: 24px;
+}
+
+.social-links {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  margin-left: calc(70% + 35px); /* Center + 30px right */
+  transform: translateX(-50%) translateY(-150px);
+}
+
+.social-icon {
+  width: 24px;
+  height: 24px;
+  color: var(--ink-muted); /* #ff9f43 */
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.social-icon:hover {
+  color: #FF6A00; /* Hover color */
+  transform: scale(1.3); /* Make it larger */
+}
+
+.social-icon svg {
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+
+
+/* =============================================
+   11. FOOTER
+   ============================================= */
+
+footer {
+  border-top: 1px solid var(--line);
+  padding: 28px 60px;
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Copyright text on the left */
+.footer-copy {
+  font-size: 11px;
+  color: var(--ink-muted);
+  letter-spacing: 0.06em;
+}
+
+/* "Back to Top" link on the right */
+.footer-back {
+  font-size: 11px;
+  color: var(--ink-muted);
+  text-decoration: none;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+
+.footer-back:hover {
+  color: var(--accent);
+}
+
+
+/* =============================================
+   12. ANIMATIONS & SCROLL REVEAL
+   =============================================
+   @keyframes defines HOW an animation moves.
+   Then we assign it to elements with `animation:`.
+   ============================================= */
+
+/* Fade in from below (used for hero text) */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px); /* Start 20px lower */
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);    /* End at normal position */
+  }
+}
+
+/* Fade in from above (used for the nav bar) */
+@keyframes fadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Grow a horizontal line from left to right */
+@keyframes expandLine {
+  to {
+    transform: scaleX(1); /* Grow to full width */
+  }
+}
+
+/* 
+  SCROLL REVEAL:
+  Elements with class "reveal" start invisible.
+  When JavaScript sees them enter the viewport, 
+  it adds class "visible", which triggers the 
+  CSS transition below.
+*/
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* =============================================
+   13. RESPONSIVE (Mobile-Friendly)
+   =============================================
+   @media queries apply styles only when the 
+   screen is a certain size. 
+   768px is roughly a tablet or phone width.
+   ============================================= */
+
+@media (max-width: 768px) {
+
+  /* Less padding on smaller screens */
+  nav {
+    padding: 16px 24px;
+  }
+
+  .nav-links {
+    gap: 20px;
+  }
+
+  /* Reduce padding for all sections */
+  section,
+  .hero {
+    padding: 80px 24px;
+  }
+
+  /* Stack about and contact grids to single column */
+  .about-grid,
+  .contact-inner {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  /* Stack projects and skills to single column */
+  .projects-grid,
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Footer stacks vertically on mobile */
+  footer {
+    padding: 24px;
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+  }
+
+}
+section, .hero, footer, .social-links {
+  position: relative;
+  z-index: 2;
+}

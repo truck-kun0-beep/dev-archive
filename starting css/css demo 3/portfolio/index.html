@@ -1,0 +1,529 @@
+
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+
+  <!-- Make the site look good on mobile phones -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- The tab title shown in the browser -->
+  <title>Al Jubaer Hussain — Developer Portfolio</title>
+
+  <!-- Load Google Fonts (our custom fonts from the internet) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Fraunces:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+
+  <!-- Link to our CSS file (this is what styles the page) -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <img class="bg-image" src="Gemini_Generated_Image_qctm7zqctm7zqctm.png" alt="">
+  <div class="bg-overlay"></div>
+
+  <!-- ============================================
+    NAVIGATION BAR
+    The fixed bar at the top of the page.
+    It stays visible as you scroll.
+  ============================================ -->
+  <nav>
+    <!-- Your name / logo on the left -->
+    <a class="nav-logo" href="#">Jubaer</a>
+
+    <!-- Navigation links on the right -->
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+
+  <!-- ============================================
+    HERO SECTION
+    The very first thing visitors see.
+    Big name, short description, call-to-action.
+  ============================================ -->
+  <section class="hero">
+
+    <!-- Small label above your name -->
+    <div class="hero-label">Full-Stack Developer &amp; Engineer</div>
+
+    <!-- Your name — <em> makes the second part italic and colored -->
+    <h1 class="hero-name">
+      Al Jubaer<br>
+      <m>Hussain</m>
+    </h1>
+
+    <!-- A short description about yourself -->
+    <p class="hero-bio">
+      I build thoughtful digital products — from clean APIs to polished interfaces.
+      Focused on performance, accessibility, and code that's a pleasure to maintain.
+    </p>
+
+    <!-- Two buttons: one solid, one ghost (outline style) -->
+    <div class="hero-cta">
+      <a href="#projects" class="btn-primary">View Work</a>
+      <a href="#contact" class="btn-ghost">Get in Touch →</a>
+    </div>
+
+    <!-- Small "scroll" hint at the bottom of the hero -->
+    <div class="hero-scroll">
+      <span class="scroll-line"></span>
+      Scroll to explore
+    </div>
+
+  </section>
+
+
+  <!-- ============================================
+    ABOUT SECTION
+    A bit more about who you are.
+    Uses a 2-column layout: text on left, stats on right.
+  ============================================ -->
+  <section id="about">
+
+    <!-- Section heading with a number label -->
+    <div class="section-header reveal">
+      <span class="section-num">01</span>
+      <h2 class="section-title">About Me</h2>
+    </div>
+
+    <!-- Two columns: bio text + stat cards -->
+    <div class="about-grid reveal">
+
+      <!-- Left column: paragraphs about yourself -->
+      <div class="about-text">
+        <p>I'm a software engineer with a passion for building products that are both
+        technically robust and genuinely enjoyable to use. With experience spanning
+        frontend, backend, and infrastructure, I enjoy owning problems end-to-end.</p>
+
+        <p>When I'm not pushing code, I'm exploring open-source tooling, contributing
+        to developer communities, and occasionally writing about software craft.</p>
+
+        <p>Currently open to full-time roles and select freelance engagements.</p>
+      </div>
+
+      <!-- Right column: 4 stat cards in a 2x2 grid -->
+      <div class="about-stats">
+
+        <!-- Each .stat-card has a big number and a label -->
+        <div class="stat-card">
+          <div class="stat-num">1</div>
+          <div class="stat-label">Year Experience</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-num">2</div>
+          <div class="stat-label">Projects Shipped</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-num">2</div>
+          <div class="stat-label">Happy Clients</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-num">∞</div>
+          <div class="stat-label">Coffees Consumed</div>
+        </div>
+
+      </div>
+    </div>
+
+  </section>
+
+
+  <!-- ============================================
+    EDUCATION SECTION
+    List your degrees, courses, certifications.
+  ============================================ -->
+  <section id="education">
+
+    <div class="section-header reveal">
+      <span class="section-num">02</span>
+      <h2 class="section-title">Education</h2>
+    </div>
+
+    <!-- Container that holds all education items -->
+    <div class="edu-list">
+
+      <!-- Education item 1 -->
+      <div class="edu-item reveal">
+        <div>
+          <div class="edu-degree">B.Sc. in Computer Science& Engineering&amp; Engineering</div>
+          <div class="edu-school">Daffodil International University &amp; Technology</div>
+          <div class="edu-desc">
+            Currently studying. Focused on algorithms, distributed systems, and software engineering.
+          </div>
+        </div>
+        <!-- Year shown on the right -->
+        <div class="edu-year">2025 – 2029</div>
+      </div>
+
+      <!-- Education item 2 -->
+      <div class="edu-item reveal">
+        <div>
+          <div class="edu-degree">Higher Secondary Certificate</div>
+          <div class="edu-school">Government Bangla College</div>
+          <div class="edu-desc">
+            Completed with a focus on science and mathematics.
+          </div>
+        </div>
+        <div class="edu-year">2022 – 2024</div>
+      </div>
+
+      <!-- Education item 3 -->
+      <div class="edu-item reveal">
+        <div>
+          <div class="edu-degree">Secondary School Certificate</div>
+          <div class="edu-school">Monipur High School & College</div>
+          <div class="edu-desc">
+            Completed with a focus on science and mathematics.
+          </div>
+        </div>
+        <div class="edu-year">2012 – 2022</div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================
+    PROJECTS SECTION
+    Showcase your work in a 2-column card grid.
+  ============================================ -->
+  <section id="projects">
+
+    <div class="section-header reveal">
+      <span class="section-num">03</span>
+      <h2 class="section-title">Projects</h2>
+    </div>
+
+    <!-- 2-column grid of project cards -->
+    <div class="projects-grid">
+
+      <!-- Project Card 1 -->
+      <div class="project-card reveal">
+        <div class="project-top">
+          <span class="project-num">001</span>
+          <!-- Arrow icon in top-right corner -->
+          <span class="project-arrow">↗</span>
+        </div>
+        <div class="project-title">SnakeGame</div>
+        <div class="project-desc">
+          A classic Snake game built with JavaScript and HTML5 Canvas. Features
+          smooth animations, responsive controls, and a scoring system.
+        </div>
+        <!-- Tech stack tags -->
+        <div class="project-tags">
+          <span class="tag">C++</span>
+        </div>
+      </div>
+
+      <!-- Project Card 2 -->
+      <div class="project-card reveal">
+        <div class="project-top">
+          <span class="project-num">002</span>
+          <span class="project-arrow">↗</span>
+        </div>
+        <div class="project-title">Event Management & Scheduling System</div>
+        <div class="project-desc">
+          A console application for managing events, including scheduling, ticketing, and user management.
+        </div>
+        <div class="project-tags">
+          <span class="tag">C</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================
+    SKILLS SECTION
+    3-column grid: Frontend / Backend / Infrastructure
+    Each skill has a dot rating (filled = proficiency)
+  ============================================ -->
+  <section id="skills">
+
+    <div class="section-header reveal">
+      <span class="section-num">04</span>
+      <h2 class="section-title">Skills</h2>
+    </div>
+
+    <div class="skills-grid">
+
+      <!-- Skill Group 1: Frontend -->
+      <div class="skill-group reveal">
+        <div class="skill-group-title">Frontend</div>
+        <div class="skill-list">
+
+          <!-- Each skill-item: name on left, dot rating on right -->
+          <!-- "filled accent" = orange dot | "filled" = dark dot | empty = grey -->
+          <div class="skill-item">
+            <span class="skill-name">React / Next.js</span>
+            <div class="skill-bar">
+              <div class="dot filled"></div>
+              <div class="dot filled"></div>
+              <div class="dot filled"></div>
+              <div class="dot filled"></div>
+              <div class="dot filled"></div>
+            </div>
+          </div>
+
+          <div class="skill-item">
+            <span class="skill-name">TypeScript</span>
+            <div class="skill-bar">
+              <div class="dot filled"></div>
+              <div class="dot filled"></div>
+              <div class="dot filled"></div>
+              <div class="dot filled"></div>
+              <div class="dot"></div>
+            </div>
+          </div>
+
+          <div class="skill-item">
+            <span class="skill-name">CSS / Tailwind</span>
+            <div class="skill-bar">
+              <div class="dot filled"></div>
+              <div class="dot filled"></div>
+              <div class="dot filled"></div>
+              <div class="dot filled"></div>
+            </div>
+          </div>
+
+          <div class="skill-item">
+            <span class="skill-name">Vue.js</span>
+            <div class="skill-bar">
+              <div class="dot filled"></div>
+              <div class="dot filled"></div>
+              <div class="dot filled"></div>
+              <div class="dot"></div>
+              <div class="dot"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Skill Group 2: Backend -->
+      <div class="skill-group reveal">
+        <div class="skill-group-title">Backend</div>
+        <div class="skill-list">
+
+          <div class="skill-item">
+            <span class="skill-name">Node.js / Express</span>
+            <div class="skill-bar">
+              <div class="dot filled"></div>
+              <div class="dot filled"></div>
+              <div class="dot filled"></div>
+              <div class="dot filled"></div>
+            </div>
+          </div>
+
+          <div class="skill-item">
+            <span class="skill-name">Python / FastAPI</span>
+            <div class="skill-bar">
+              <div class="dot filled accent"></div>
+              <div class="dot filled accent"></div>
+              <div class="dot filled accent"></div>
+              <div class="dot filled"></div>
+              <div class="dot"></div>
+            </div>
+          </div>
+
+          <div class="skill-item">
+            <span class="skill-name">PostgreSQL</span>
+            <div class="skill-bar">
+              <div class="dot filled"></div>
+              <div class="dot filled"></div>
+              <div class="dot filled"></div>
+              <div class="dot filled"></div>
+              <div class="dot"></div>
+            </div>
+          </div>
+
+          <div class="skill-item">
+            <span class="skill-name">Redis</span>
+            <div class="skill-bar">
+              <div class="dot filled"></div>
+              <div class="dot filled"></div>
+              <div class="dot filled"></div>
+              <div class="dot"></div>
+              <div class="dot"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Skill Group 3: Infrastructure -->
+      <div class="skill-group reveal">
+        <div class="skill-group-title">Infrastructure</div>
+        <div class="skill-list">
+
+          <div class="skill-item">
+            <span class="skill-name">AWS</span>
+            <div class="skill-bar">
+              <div class="dot filled"></div>
+              <div class="dot filled"></div>
+              <div class="dot filled"></div>
+              <div class="dot filled"></div>
+              <div class="dot"></div>
+            </div>
+          </div>
+
+          <div class="skill-item">
+            <span class="skill-name">Docker / K8s</span>
+            <div class="skill-bar">
+              <div class="dot filled"></div>
+              <div class="dot filled"></div>
+              <div class="dot filled"></div>
+              <div class="dot"></div>
+              <div class="dot"></div>
+            </div>
+          </div>
+
+          <div class="skill-item">
+            <span class="skill-name">CI/CD</span>
+            <div class="skill-bar">
+              <div class="dot filled"></div>
+              <div class="dot filled"></div>
+              <div class="dot filled"></div>
+              <div class="dot filled"></div>
+              <div class="dot"></div>
+            </div>
+          </div>
+
+          <div class="skill-item">
+            <span class="skill-name">Linux / Bash</span>
+            <div class="skill-bar">
+              <div class="dot filled accent"></div>
+              <div class="dot filled"></div>
+              <div class="dot filled"></div>
+              <div class="dot"></div>
+              <div class="dot"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================
+    CONTACT SECTION
+    Two columns: a quote on the left, links + note on the right.
+  ============================================ -->
+  <section id="contact">
+
+    <div class="section-header reveal">
+      <span class="section-num">05</span>
+      <h2 class="section-title">Contact</h2>
+    </div>
+
+    <div class="contact-inner">
+
+      <!-- Left side: tagline + social links -->
+      <div>
+        <div class="contact-text reveal">
+          Let's build something <em>worth building</em> together.
+        </div>
+
+        <div class="contact-links reveal">
+
+          <!-- Each contact-link is a clickable row -->
+          <a href="mailto:alex@example.com" class="contact-link">
+            <div>
+              <div class="link-label">Email</div>
+              <div class="link-value">jubaerh662@gmail.com</div>
+            </div>
+            <span class="link-arrow">↗</span>
+          </a>
+
+          <a href="https://github.com" target="_blank" class="contact-link">
+            <div>
+              <div class="link-label">GitHub</div>
+              <div class="link-value">https://github.com/truck-kun0-beep</div>
+            </div>
+            <span class="link-arrow">↗</span>
+          </a>
+
+          <a href="https://linkedin.com" target="_blank" class="contact-link">
+            <div>
+              <div class="link-label">LinkedIn</div>
+              <div class="link-value">https://www.linkedin.com/in/jubaer-hossain-168227363/</div>
+            </div>
+            <span class="link-arrow">↗</span>
+          </a>
+
+        </div>
+      </div>
+
+      <!-- Right side: availability note card -->
+      <div class="contact-form-note reveal">
+        <div class="form-note-title">Currently Available</div>
+        <div class="form-note-text">
+          Open to full-time positions, contract work, and interesting collaborations.
+          Response time is typically within 24 hours.
+        </div>
+        <a href="mailto:jubaerh662@gmail.com" class="btn-primary">Send a Message</a>
+      </div>
+
+    </div>
+  </section>
+  <!-- Add this in your navbar or footer -->
+<div class="social-links">
+  <a href="https://www.instagram.com/_truck._.kun" target="_self" class="social-icon" title="Instagram">
+    <svg viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.057-1.645.069-4.849.069-3.205 0-3.584-.012-4.849-.069-3.259-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zM5.838 12c0-3.403 2.759-6.162 6.162-6.162 3.403 0 6.162 2.759 6.162 6.162 0 3.403-2.759 6.162-6.162 6.162-3.403 0-6.162-2.759-6.162-6.162zm2.889 0c0 1.821 1.453 3.273 3.273 3.273 1.821 0 3.273-1.453 3.273-3.273 0-1.821-1.453-3.273-3.273-3.273-1.821 0-3.273 1.453-3.273 3.273zm8.445-6.374c0 .795.645 1.44 1.44 1.44.795 0 1.44-.645 1.44-1.44-.001-.795-.646-1.44-1.44-1.44-.795 0-1.44.645-1.44 1.44z"/>
+    </svg>
+  </a>
+  <a href="https://www.facebook.com/zubayr.hosain.13" target="_self" class="social-icon" title="Facebook">
+    <svg viewBox="0 0 24 24" fill="currentColor">
+      <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+    </svg>
+  </a>
+  <a href="https://x.com/jubaerh662" target="_self" class="social-icon" title="Twitter">
+    <svg viewBox="0 0 24 24" fill="currentColor">
+      <path d="M23.953 4.57a10 10 0 002.856-3.215 9.954 9.954 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
+    </svg>
+  </a>
+  <a href="https://youtube.com" target="_self" class="social-icon" title="YouTube">
+    <svg viewBox="0 0 24 24" fill="currentColor">
+      <path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+    </svg>
+  </a>
+  <a href="https://www.reddit.com/user/ZealousidealBig5740/" target="_self" class="social-icon" title="Reddit">
+    <svg viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.385 4.859-7.181 4.859-3.796 0-7.182-2.165-7.182-4.859a3.5 3.5 0 0 1 .093-.749 1.741 1.741 0 0 1-1.025-1.607c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.53l.375-1.844.727.161c.592.09 1.196.027 1.780-.225.584-.252 1.11-.778 1.353-1.487.294-.779.957-1.331 1.742-1.331.946 0 1.71.788 1.71 1.754 0 .963-.764 1.75-1.71 1.75-.206 0-.405-.041-.595-.122-.207.957-.863 1.779-1.707 2.185.368.233.566.715.566 1.273 0 .865-.304 1.666-.892 2.311.298.228.609.368.926.368.517 0 1.002-.211 1.353-.63.293.077.599.126.922.126 1.944 0 3.527-1.196 3.527-2.682 0-.524-.106-1.024-.303-1.494.303-.286.789-.574 1.25-.574z"/>
+    </svg>
+  </a>
+</div>
+
+
+  <!-- ============================================
+    FOOTER
+    Simple bottom bar with copyright + back-to-top link.
+  ============================================ -->
+  <footer>
+    <span class="footer-copy">© 2026 Al Jubaer Hussain. All rights reserved.</span>
+    <a href="#" class="footer-back">Back to Top ↑</a>
+  </footer>
+
+
+  <!-- ============================================
+    JAVASCRIPT
+    Link to our JS file at the BOTTOM of the page.
+    We put it here (not in <head>) so the HTML loads 
+    first, then the JS runs on the ready content.
+  ============================================ -->
+  <script src="script.js"></script>
+
+</body>
+</html>

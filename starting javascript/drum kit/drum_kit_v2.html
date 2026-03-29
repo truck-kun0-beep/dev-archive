@@ -1,0 +1,128 @@
+<link rel="stylesheet" href="style.css">
+
+<div class="dk-root">
+  <div class="dk-title">DRUM KIT</div>
+  <div class="dk-sub">press the keys to play &bull; click the pads too</div>
+  <div class="dk-grid" id="grid"></div>
+  <div class="dk-info">keyboard shortcuts shown on each pad</div>
+</div>
+
+<script>
+const drums = [
+  { key: 'A', label: 'Kick',    glow: '#ff4e00', type: 'kick'    },
+  { key: 'S', label: 'Snare',   glow: '#00e5ff', type: 'snare'   },
+  { key: 'D', label: 'Hi-Hat',  glow: '#ffe600', type: 'hihat'   },
+  { key: 'F', label: 'Open HH', glow: '#bf00ff', type: 'openhat' },
+  { key: 'G', label: 'Tom Hi',  glow: '#ff007a', type: 'tomhi'   },
+  { key: 'H', label: 'Tom Lo',  glow: '#00ff99', type: 'tomlo'   },
+  { key: 'J', label: 'Crash',   glow: '#ff9900', type: 'crash'   },
+  { key: 'K', label: 'Clap',    glow: '#00cfff', type: 'clap'    },
+];
+
+const ctx = new (window.AudioContext || window.webkitAudioContext)();
+
+function playKick() {
+  const o = ctx.createOscillator(), g = ctx.createGain();
+  o.connect(g); g.connect(ctx.destination);
+  o.frequency.setValueAtTime(150, ctx.currentTime);
+  o.frequency.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.5);
+  g.gain.setValueAtTime(1, ctx.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.5);
+  o.start(); o.stop(ctx.currentTime + 0.5);
+}
+function playSnare() {
+  const buf = ctx.createBuffer(1, ctx.sampleRate * 0.2, ctx.sampleRate);
+  const d = buf.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = (Math.random()*2-1) * Math.pow(1 - i/d.length, 2);
+  const src = ctx.createBufferSource(), g = ctx.createGain();
+  src.buffer = buf; src.connect(g); g.connect(ctx.destination);
+  g.gain.setValueAtTime(0.8, ctx.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.2);
+  src.start();
+}
+function playHihat(open) {
+  const buf = ctx.createBuffer(1, ctx.sampleRate*(open?0.3:0.08), ctx.sampleRate);
+  const d = buf.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = (Math.random()*2-1) * Math.pow(1-i/d.length,1.5);
+  const src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+  f.type='highpass'; f.frequency.value=7000;
+  src.buffer=buf; src.connect(f); f.connect(g); g.connect(ctx.destination);
+  g.gain.setValueAtTime(open?0.5:0.4, ctx.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime+(open?0.3:0.08));
+  src.start();
+}
+function playTom(freq) {
+  const o = ctx.createOscillator(), g = ctx.createGain();
+  o.connect(g); g.connect(ctx.destination); o.type='sine';
+  o.frequency.setValueAtTime(freq*2, ctx.currentTime);
+  o.frequency.exponentialRampToValueAtTime(freq, ctx.currentTime+0.15);
+  g.gain.setValueAtTime(0.8, ctx.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime+0.35);
+  o.start(); o.stop(ctx.currentTime+0.35);
+}
+function playCrash() {
+  const buf = ctx.createBuffer(1, ctx.sampleRate*1.2, ctx.sampleRate);
+  const d = buf.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = (Math.random()*2-1)*Math.pow(1-i/d.length,0.7);
+  const src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+  f.type='highpass'; f.frequency.value=5000;
+  src.buffer=buf; src.connect(f); f.connect(g); g.connect(ctx.destination);
+  g.gain.setValueAtTime(0.4, ctx.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime+1.2);
+  src.start();
+}
+function playClap() {
+  [0,0.01,0.02].forEach(offset => {
+    const buf = ctx.createBuffer(1, ctx.sampleRate*0.1, ctx.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = (Math.random()*2-1)*Math.pow(1-i/d.length,2);
+    const src = ctx.createBufferSource(), g = ctx.createGain();
+    src.buffer=buf; src.connect(g); g.connect(ctx.destination);
+    g.gain.setValueAtTime(0.6, ctx.currentTime+offset);
+    g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime+offset+0.1);
+    src.start(ctx.currentTime+offset);
+  });
+}
+
+function play(type) {
+  if (ctx.state === 'suspended') ctx.resume();
+  if (type==='kick')    playKick();
+  if (type==='snare')   playSnare();
+  if (type==='hihat')   playHihat(false);
+  if (type==='openhat') playHihat(true);
+  if (type==='tomhi')   playTom(120);
+  if (type==='tomlo')   playTom(80);
+  if (type==='crash')   playCrash();
+  if (type==='clap')    playClap();
+}
+
+const grid = document.getElementById('grid');
+drums.forEach(d => {
+  const pad = document.createElement('div');
+  pad.className = 'dk-pad';
+  pad.style.setProperty('--glow-color', d.glow);
+  pad.innerHTML = `
+    <div class="dk-key">${d.key}</div>
+    <div class="dk-label">${d.label}</div>
+  `;
+  pad.addEventListener('mousedown', () => triggerPad(d.key));
+  grid.appendChild(pad);
+});
+
+function triggerPad(key) {
+  const drum = drums.find(d => d.key === key);
+  if (!drum) return;
+  play(drum.type);
+  document.querySelectorAll('.dk-pad').forEach(p => {
+    if (p.querySelector('.dk-key').textContent === key) {
+      p.classList.add('active');
+      setTimeout(() => p.classList.remove('active'), 150);
+    }
+  });
+}
+
+document.addEventListener('keydown', e => {
+  if (e.repeat) return;
+  triggerPad(e.key.toUpperCase());
+});
+</script>

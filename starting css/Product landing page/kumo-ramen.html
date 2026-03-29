@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>雲 KUMO — Ramen & Izakaya</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Noto+Serif+JP:wght@200;300;400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css"/>
+
+</head>
+<body>
+
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <div class="nav-logo">
+    <span class="nav-kanji">雲</span>
+    <div class="nav-divider"></div>
+    <span class="nav-name">Kumo Ramen</span>
+  </div>
+  <ul>
+    <li><a href="#ramen">Ramen</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#seafood">Seafood</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#reserve" class="nav-reserve">Reserve</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-kanji-bg">麺</div>
+  <div class="steam-container">
+    <div class="steam"></div>
+    <div class="steam"></div>
+    <div class="steam"></div>
+    <div class="steam"></div>
+    <div class="steam"></div>
+  </div>
+  <div class="vertical-text">東京の魂、一杯の中に</div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <div class="eyebrow-line"></div>
+      <span class="eyebrow-text">Authentic Japanese Ramen & Izakaya · Dhaka</span>
+    </div>
+    <h1>Where<br/><em>every bowl</em><br/>tells a story.</h1>
+    <span class="hero-jp">雲 — KUMO</span>
+    <p class="hero-desc">Born from the tradition of Tokyo's late-night ramen alleys. Each broth simmers for 18 hours. Each bowl is a ritual. Welcome to Kumo.</p>
+    <div class="hero-actions">
+      <a href="#ramen" class="btn-gold">Explore the Menu</a>
+      <a href="#reserve" class="btn-ghost">Reserve a Table</a>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span class="scroll-label">Scroll</span>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="ink-divider"><span>✦ &nbsp; 一期一会 &nbsp; ✦</span></div>
+
+<!-- PHILOSOPHY -->
+<div class="philosophy">
+  <div class="phil-left reveal">
+    <div class="phil-number">01</div>
+    <div class="phil-label">Our Philosophy</div>
+    <h2>Craft brewed<br/>with <em>time</em><br/>and intention.</h2>
+    <p>Every bowl at Kumo begins before the sun rises. Our tonkotsu base is extracted from Berkshire pork bones for 18 uninterrupted hours — building layers of depth no shortcut can replicate.</p>
+    <p>We source our noodles from a single maker in Osaka who has perfected the kansui alkaline formula over four decades. The rest is ceremony.</p>
+  </div>
+  <div class="phil-right reveal">
+    <div class="phil-stat">
+      <div class="stat-num">18h</div>
+      <div class="stat-label">Broth Simmering Time</div>
+    </div>
+    <div class="phil-stat">
+      <div class="stat-num">04</div>
+      <div class="stat-label">Signature Ramen Varieties</div>
+    </div>
+    <div class="phil-stat">
+      <div class="stat-num">1987</div>
+      <div class="stat-label">Year Our Recipe Was Born</div>
+    </div>
+    <div class="phil-stat">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Handcrafted, Every Day</div>
+    </div>
+  </div>
+</div>
+
+<!-- SIGNATURE RAMEN -->
+<section class="signature-section" id="ramen">
+  <div class="signature-header reveal">
+    <div class="phil-label" style="justify-content:center; margin-bottom:16px;">
+      <span class="eyebrow-line" style="width:32px; height:1px; background:var(--gold); display:inline-block;"></span>
+      &nbsp; Signature Bowls &nbsp;
+      <span class="eyebrow-line" style="width:32px; height:1px; background:var(--gold); display:inline-block;"></span>
+    </div>
+    <h2>Our <em>Ramen</em></h2>
+    <p>Four bowls. Four philosophies. Each one a complete world unto itself.</p>
+  </div>
+  <div class="ramen-showcase">
+    <div class="ramen-card reveal">
+      <div class="ramen-num">— 01</div>
+      <img src="image/tonkotsu.jpg" class="ramen-emoji-wrap" style="width:160px; height:120px; object-fit:cover; border-radius:12px;">
+      <span class="ramen-jp">とんこつ</span>
+      <div class="ramen-name">Tonkotsu<br/>Black Garlic</div>
+      <p class="ramen-desc">Rich, milky pork bone broth darkened with mayu black garlic oil. Wavy noodles, chashu pork, soft egg, bamboo shoots, nori.</p>
+      <div class="ramen-tags">
+        <span class="ramen-tag">Rich</span>
+        <span class="ramen-tag">Pork Broth</span>
+        <span class="ramen-tag">Umami</span>
+      </div>
+      <div class="ramen-price">
+        <div>
+          <span class="currency">BDT</span>
+          ৳ 649
+        </div>
+        <button class="ramen-add" onclick="this.textContent='✓'">+</button>
+      </div>
+    </div>
+    <div class="ramen-card reveal reveal-delay-1" style="position:relative;">
+      <div class="ramen-featured">Chef's Pick</div>
+      <div class="ramen-num">— 02</div>
+      <img src="image/shuyo.jpg" class="ramen-emoji-wrap" style="width:160px; height:120px; object-fit:cover; border-radius:12px;"> 
+      <div class="ramen-name">Shoyu<br/>Heritage</div>
+      <p class="ramen-desc">Clear amber broth aged with soy tare, chicken and kombu dashi. Straight noodles, roast chicken, menma, scallion oil.</p>
+      <div class="ramen-tags">
+        <span class="ramen-tag">Clear Broth</span>
+        <span class="ramen-tag">Chicken</span>
+        <span class="ramen-tag">Delicate</span>
+      </div>
+      <div class="ramen-price">
+        <div>
+          <span class="currency">BDT</span>
+          ৳ 599
+        </div>
+        <button class="ramen-add" onclick="this.textContent='✓'">+</button>
+      </div>
+    </div>
+    <div class="ramen-card reveal reveal-delay-2">
+      <div class="ramen-num">— 03</div>
+      <img src="image/kara miso.jpg" class="ramen-emoji-wrap" style="width:160px; height:120px; object-fit:cover; border-radius:12px;">
+      <span class="ramen-jp">辛味噌</span>
+      <div class="ramen-name">Spicy<br/>Kara Miso</div>
+      <p class="ramen-desc">Hokkaido-style red miso blended with toban djan chili paste. Thick noodles, ground pork, corn, butter, bean sprouts.</p>
+      <div class="ramen-tags">
+        <span class="ramen-tag">Spicy</span>
+        <span class="ramen-tag">Miso</span>
+        <span class="ramen-tag">Bold</span>
+      </div>
+      <div class="ramen-price">
+        <div>
+          <span class="currency">BDT</span>
+          ৳ 629
+        </div>
+        <button class="ramen-add" onclick="this.textContent='✓'">+</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FULL MENU -->
+<section class="menu-full" id="menu">
+  <div class="menu-full-header reveal">
+    <div>
+      <div class="phil-label" style="margin-bottom:12px;">Full Menu</div>
+      <h2>Beyond the <em>Bowl</em></h2>
+    </div>
+    <div class="menu-tabs">
+      <button class="mtab active" onclick="switchTab('soups', this)">Soups</button>
+      <button class="mtab" onclick="switchTab('sides', this)">Sides</button>
+      <button class="mtab" onclick="switchTab('drinks', this)">Drinks</button>
+    </div>
+  </div>
+
+  <div class="menu-content active reveal" id="cat-soups">
+    <div class="menu-items">
+      <div class="menu-item">
+        <div class="item-icon"><img src="image/gyoza.jpg" style="width:160px; height:120px; object-fit:cover; border-radius:12px;"></div>
+        <div class="item-info">
+          <h4>Gyoza — Pan-fried Dumplings</h4>
+          <p>Pork & cabbage filling, crisp undercarriage, yuzu ponzu dipping sauce. 6 pieces.</p>
+          <span class="item-tag">House Favourite</span>
+        </div>
+        <div class="item-price">৳ 299</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-icon"><img src="image/miso soup.jpg" style="width:160px; height:120px; object-fit:cover; border-radius:12px;"></div>
+        <div class="item-info">
+          <h4>Miso Soup — Traditional</h4>
+          <p>White shiro miso, silken tofu, wakame seaweed, dried bonito flakes, green onion.</p>
+        </div>
+        <div class="item-price">৳ 149</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-icon"><img src="image/salllmon udon.jpg" style="width:160px; height:120px; object-fit:cover; border-radius:12px;"></div>
+        <div class="item-info">
+          <h4>Salmon Udon</h4>
+          <p>Thick udon noodles in dashi broth, grilled salmon fillet, mitsuba herb, yuzu zest.</p>
+          <span class="item-tag new-tag">Seasonal</span>
+        </div>
+        <div class="item-price">৳ 749</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-icon"><img src="image/prawn soba.jpg" style="width:160px; height:120px; object-fit:cover; border-radius:12px;"></div>
+        <div class="item-info">
+          <h4>Prawn Soba</h4>
+          <p>Cold buckwheat soba, tiger prawns, mentsuyu broth on the side, nori, grated daikon.</p>
+        </div>
+        <div class="item-price">৳ 699</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-icon"><img src="image/shio ramen.jpg" style="width:160px; height:120px; object-fit:cover; border-radius:12px;"></div>
+        <div class="item-info">
+          <h4>Shio Ramen — Vegetarian</h4>
+          <p>Salt-based clear broth with kombu and shiitake dashi, tofu, seasonal mushrooms, sprouts.</p>
+          <span class="item-tag new-tag">Vegetarian</span>
+        </div>
+        <div class="item-price">৳ 549</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu-content" id="cat-sides">
+    <div class="menu-items">
+      <div class="menu-item">
+        <div class="item-icon"><img src="image/karage.jpg" style="width:160px; height:120px; object-fit:cover; border-radius:12px;"></div>
+        <div class="item-info"><h4>Karaage Chicken</h4><p>Twice-fried marinated chicken thigh, Japanese mayo, lemon. 5 pieces.</p></div>
+        <div class="item-price">৳ 349</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-icon"><img src="image/takoyaki.jpg" style="width:160px; height:120px; object-fit:cover; border-radius:12px;"></div>
+        <div class="item-info"><h4>Takoyaki — Octopus Balls</h4><p>Fluffy wheat batter balls with octopus, okonomiyaki sauce, bonito, mayo. 6 pieces.</p><span class="item-tag">Popular</span></div>
+        <div class="item-price">৳ 279</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-icon"><img src="image/salmon sashimi.jpg" style="width:160px; height:120px; object-fit:cover; border-radius:12px;"></div>
+        <div class="item-info"><h4>Salmon Sashimi (4 pcs)</h4><p>Sushi-grade Norwegian salmon, wasabi, pickled ginger, soy.</p></div>
+        <div class="item-price">৳ 499</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-icon"><img src="image/ajitsuke.jpg" style="width:160px; height:120px; object-fit:cover; border-radius:12px;"></div>
+        <div class="item-info"><h4>Ajitsuke Tamago</h4><p>Soft-boiled marinated ramen egg, soy & mirin cure. 2 pieces.</p></div>
+        <div class="item-price">৳ 99</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu-content" id="cat-drinks">
+    <div class="menu-items">
+      <div class="menu-item">
+        <div class="item-icon"><img src="image/matcha.jpg" style="width:160px; height:120px; object-fit:cover; border-radius:12px;"></div>
+        <div class="item-info"><h4>Matcha — Hot or Iced</h4><p>Ceremonial grade Uji matcha, oat or whole milk. Traditional preparation.</p></div>
+        <div class="item-price">৳ 199</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-icon"><img src="image/hojicha.jpg" style="width:160px; height:120px; object-fit:cover; border-radius:12px;"></div>
+        <div class="item-info"><h4>Hojicha Latte</h4><p>Roasted green tea, steamed milk, hint of honey. Warm and earthy.</p><span class="item-tag new-tag">New</span></div>
+        <div class="item-price">৳ 219</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-icon"><img src="image/yuzu.jpg" style="width:160px; height:120px; object-fit:cover; border-radius:12px;"></div>
+        <div class="item-info"><h4>Yuzu Lemonade</h4><p>Fresh yuzu citrus, sparkling water, honey syrup, shiso leaf.</p></div>
+        <div class="item-price">৳ 179</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-icon"><img src="image/amazake.jpg" style="width:160px; height:120px; object-fit:cover; border-radius:12px;"></div>
+        <div class="item-info"><h4>Amazake — Fermented Rice</h4><p>Traditional non-alcoholic fermented rice drink, ginger. Served warm.</p></div>
+        <div class="item-price">৳ 149</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEAFOOD -->
+<section class="seafood-section" id="seafood">
+  <div class="seafood-header reveal">
+    <div class="phil-label" style="margin-bottom:16px;">Izakaya — 居酒屋</div>
+    <h2>Ocean to<br/><em>Table.</em></h2>
+    <p>Seasonal seafood selections inspired by Japan's coastal izakaya culture — prepared simply, so the ocean speaks for itself.</p>
+  </div>
+  <div class="seafood-grid">
+    <div class="sf-card reveal">
+      <span class="sf-icon"><img src="image/ika yaki.jpg" style="width:160px; height:120px; object-fit:cover; border-radius:12px;"></span>
+      <div class="sf-name">Ika Yaki</div>
+      <span class="sf-jp">イカ焼き</span>
+      <p class="sf-desc">Whole chargrilled squid, tare glaze, grated ginger. Street-style but refined.</p>
+      <div class="sf-price">৳ 449</div>
+    </div>
+    <div class="sf-card reveal reveal-delay-1">
+      <span class="sf-icon"><img src="image/kaki ponzu.jpg" style="width:160px; height:120px; object-fit:cover; border-radius:12px;"></span>
+      <div class="sf-name">Kaki Ponzu</div>
+      <span class="sf-jp">牡蠣ポン酢</span>
+      <p class="sf-desc">Fresh oysters with citrus ponzu, momiji oroshi, chives. 4 pieces.</p>
+      <div class="sf-price">৳ 549</div>
+    </div>
+    <div class="sf-card reveal reveal-delay-2">
+      <span class="sf-icon"><img src="image/ebi tempura.jpg" style="width:160px; height:120px; object-fit:cover; border-radius:12px;"></span>
+      <div class="sf-name">Ebi Tempura</div>
+      <span class="sf-jp">海老天ぷら</span>
+      <p class="sf-desc">Tiger prawns in light rice-flour batter, tentsuyu dashi dipping broth. 5 pieces.</p>
+      <div class="sf-price">৳ 499</div>
+    </div>
+    <div class="sf-card reveal reveal-delay-3">
+      <span class="sf-icon"><img src="image/saba shioyakii.jpg" style="width:160px; height:120px; object-fit:cover; border-radius:12px;"></span>
+      <div class="sf-name">Saba Shioyaki</div>
+      <span class="sf-jp">鯖塩焼き</span>
+      <p class="sf-desc">Salt-grilled mackerel fillet, grated daikon, lemon, rice. Clean and powerful.</p>
+      <div class="sf-price">৳ 599</div>
+    </div>
+  </div>
+</section>
+
+<!-- ATMOSPHERE -->
+<section class="atmosphere" id="experience">
+  <div class="atmo-inner">
+    <div class="atmo-text reveal">
+      <div class="section-label">The Experience</div>
+      <h2>A place to<br/><em>slow down.</em></h2>
+      <p>Kumo was designed as an antidote to the rush. Low lighting, handmade ceramics, a curated soundtrack of jazz kissa records from the 70s. Every element asks you to stay a little longer.</p>
+      <p>The name Kumo — 雲 — means cloud. Like steam rising from the bowl. Like an unhurried afternoon. Like the way a good meal lingers.</p>
+      <div class="atmo-quote">
+        <blockquote>"The first taste is with the eyes. The second, with the nose. The third — only then — with the mouth."</blockquote>
+        <cite>— Japanese culinary tradition</cite>
+      </div>
+    </div>
+    <div class="atmo-visual reveal reveal-delay-2">
+      <div class="atmo-box" style="background: rgba(245,240,232,0.02);">
+        <div class="atmo-box-inner">
+          <span class="atmo-box-emoji"><img src="image/lantern.jpg" style="width:160px; height:120px; object-fit:cover; border-radius:12px;"></span>
+          <div class="atmo-box-label">Lantern-lit interiors</div>
+          <span class="atmo-box-jp">雰囲気</span>
+        </div>
+      </div>
+      <div class="atmo-row">
+        <div class="atmo-box">
+          <div class="atmo-box-inner">
+            <span class="atmo-box-emoji"><img src="image/zen-garden.jpg" style="width:160px; height:120px; object-fit:cover; border-radius:12px;"></span>
+            <div class="atmo-box-label">Zen garden terrace</div>
+            <span class="atmo-box-jp">庭園</span>
+          </div>
+        </div>
+        <div class="atmo-box">
+          <div class="atmo-box-inner">
+            <span class="atmo-box-emoji"><img src="image/jazz-kissa.jpg" style="width:160px; height:120px; object-fit:cover; border-radius:12px;"></span>
+            <div class="atmo-box-label">Jazz kissa vinyl</div>
+            <span class="atmo-box-jp">音楽</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVATION -->
+<section class="reservation" id="reserve">
+  <div style="position:relative; z-index:2;">
+    <div class="phil-label" style="justify-content:center; margin-bottom:20px;">
+      Reserve Your Seat
+    </div>
+    <h2 class="reveal">Come dine<br/>with <em>intention.</em></h2>
+    <span class="reservation-jp reveal">ご予約</span>
+    <p class="reveal">Tables are intimate and limited. We recommend booking in advance to secure your preferred time and a seat by the open kitchen.</p>
+    <div class="reservation-actions reveal">
+      <a href="tel:+8801700000000" class="btn-gold">📞 &nbsp; Call Us</a>
+      <a href="#" class="btn-ghost">Book Online</a>
+    </div>
+    <div class="res-info reveal">
+      <div class="res-info-item">
+        <span class="label">Hours</span>
+        <span class="value">12:00 — 23:00 Daily</span>
+      </div>
+      <div class="res-info-item">
+        <span class="label">Location</span>
+        <span class="value">Gulshan 2, Dhaka</span>
+      </div>
+      <div class="res-info-item">
+        <span class="label">Reservations</span>
+        <span class="value">+880 17 0000 0000</span>
+      </div>
+      <div class="res-info-item">
+        <span class="label">Walk-ins</span>
+        <span class="value">Welcome, limited seats</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo-area">
+        <span class="kanji">雲</span>
+        <span class="name">Kumo Ramen & Izakaya</span>
+      </div>
+      <p>Tokyo-born tradition, crafted with care in the heart of Dhaka. Every bowl, a pilgrimage.</p>
+    </div>
+    <div>
+      <h4>Menu</h4>
+      <ul>
+        <li><a href="#ramen">Signature Ramen</a></li>
+        <li><a href="#menu">Soups & Udon</a></li>
+        <li><a href="#seafood">Seafood</a></li>
+        <li><a href="#menu">Sides & Snacks</a></li>
+        <li><a href="#menu">Drinks</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Visit</h4>
+      <ul>
+        <li><a href="#">Gulshan Branch</a></li>
+        <li><a href="#">Banani Branch</a></li>
+        <li><a href="#">Hours & Map</a></li>
+        <li><a href="#reserve">Reservations</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Kumo</h4>
+      <ul>
+        <li><a href="#">Our Story</a></li>
+        <li><a href="#">The Craft</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Private Dining</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Kumo Ramen & Izakaya · Dhaka · All rights reserved</p>
+    <div class="social-row">
+      <a class="soc" href="#">Instagram</a>
+      <a class="soc" href="#">Facebook</a>
+      <a class="soc" href="#">TikTok</a>
+    </div>
+  </div>
+</footer>
+  <script src="script.js"></script>
+</body>
+
+</html>
