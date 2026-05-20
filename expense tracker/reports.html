@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+
+{% block title %}Reports — ExpenseIQ{% endblock %}
+{% block topbar_title %}Reports{% endblock %}
+
+{% block content %}
+<div class="flex items-center justify-between mb-4" style="display:flex;align-items:center;justify-content:space-between">
+  <div class="page-title">Monthly Report</div>
+  <form method="get" action="/reports" class="flex gap-2 items-center">
+    <select class="form-select" name="year" style="width:100px" onchange="this.form.submit()">
+      {% for y in range(2023, 2027) %}
+      <option value="{{ y }}" {% if y == year %}selected{% endif %}>{{ y }}</option>
+      {% endfor %}
+    </select>
+    <select class="form-select" name="month" style="width:130px" onchange="this.form.submit()">
+      {% for m in range(1,13) %}
+      <option value="{{ m }}" {% if m == month %}selected{% endif %}>
+        {{ ["","Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][m] }}
+      </option>
+      {% endfor %}
+    </select>
+  </form>
+</div>
+
+<!-- Month stats -->
+<div class="stat-grid mb-4">
+  <div class="stat-card lime">
+    <div class="stat-label">Total Spent</div>
+    <div class="stat-value mono">৳{{ "{:,.0f}".format(stats.total) }}</div>
+    <div class="stat-sub">{{ month_name }}</div>
+  </div>
+  <div class="stat-card gold">
+    <div class="stat-label">Transactions</div>
+    <div class="stat-value">{{ stats.count }}</div>
+  </div>
+  <div class="stat-card teal">
+    <div class="stat-label">Average</div>
+    <div class="stat-value mono">৳{{ "{:,.0f}".format(stats.average) }}</div>
+  </div>
+  {% if stats.highest %}
+  <div class="stat-card red">
+    <div class="stat-label">Highest</div>
+    <div class="stat-value" style="font-size:14px">{{ stats.highest.title[:18] }}</div>
+    <div class="stat-sub">৳{{ "{:,.2f}".format(stats.highest.amount) }}</div>
+  </div>
+  {% endif %}
+  {% if stats.lowest %}
+  <div class="stat-card blue">
+    <div class="stat-label">Lowest</div>
+    <div class="stat-value" style="font-size:14px">{{ stats.lowest.title[:18] }}</div>
+    <div class="stat-sub">৳{{ "{:,.2f}".format(stats.lowest.amount) }}</div>
+  </div>
+  {% endif %}
+</div>
+
+<div class="two-col">
+  <div>
+    <!-- Category chart for this month -->
+    {% if stats.category_totals %}
+    <div class="card mb-4">
+      <div class="section-head">Category Breakdown — {{ month_name }}</div>
+      <canvas id="month-cat-chart" height="160"></canvas>
+    </div>
+    {% endif %}
+
+    <!-- Expense table for month -->
+    <div class="card">
+      <div class="section-head">Transactions — {{ month_name }}</div>
+      {% if stats.expenses %}
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Title</th><th>Category</th><th>Amount</th><th>Date</th><th>Note</th></tr>
+          </thead>
+          <tbody>
+            {% for exp in stats.expenses|sort(attribute='date', reverse=True) %}
+            <tr>
+              <td>{{ exp.title }}</td>
+              <td><span class="badge {{ exp.category }}">{{ exp.category }}</span></td>
+              <td class="amount">৳{{ "{:,.2f}".format(exp.amount) }}</td>
+              <td class="text-muted text-mono" style="font-size:12px">{{ exp.date_str }}</td>
+              <td class="text-muted" style="font-size:12px">{{ exp.note[:30] }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <p class="text-muted" style="font-size:13px;padding:20px 0">No expenses for this month.</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Right: All-time category + month picker history -->
+  <div>
+    <div class="card mb-4">
+      <div class="section-head">All-time Category Totals</div>
+      {% for cat, amt in cat_totals.items() %}
+      {% set pct = (amt / total * 100)|round(1) if total else 0 %}
+      <div style="margin-bottom:12px">
+        <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px">
+          <span class="badge {{ cat }}">{{ cat }}</span>
+          <span class="text-mono">৳{{ "{:,.0f}".format(amt) }} <span style="color:var(--muted)">{{ pct }}%</span></span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill {% if pct > 40 %}danger{% endif %}" style="width:{{ pct }}%"></div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="card">
+      <div class="section-head">Past Months</div>
+      {% for m in all_months[:12] %}
+      {% set parts = m.split('-') %}
+      <a href="/reports?year={{ parts[0] }}&month={{ parts[1]|int }}"
+         style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border);font-size:13px;color:{% if m == '%04d-%02d'|format(year, month) %}var(--accent){% else %}var(--text){% endif %}">
+        <span>{{ m }}</span>
+        <span class="text-mono" style="font-size:12px;color:var(--muted)">→</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+Chart.defaults.color = '#6b6b80';
+Chart.defaults.borderColor = '#252530';
+Chart.defaults.font.family = "'DM Mono', monospace";
+
+{% if stats.category_totals %}
+const catL = {{ stats.category_totals.keys()|list|tojson }};
+const catD = {{ stats.category_totals.values()|list|tojson }};
+const pal  = ['#c8f060','#f0c860','#50d0b0','#ff6b6b','#c060f0','#60a0f0','#f08060','#a0a0b0'];
+new Chart(document.getElementById('month-cat-chart'), {
+  type: 'bar',
+  data: {
+    labels: catL,
+    datasets:[{
+      data: catD,
+      backgroundColor: pal.map(c=>c+'33'),
+      borderColor: pal,
+      borderWidth: 2,
+      borderRadius: 4,
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: { legend:{display:false} },
+    scales: {
+      x: { grid:{color:'#1e1e28'} },
+      y: {
+        grid:{color:'#1e1e28'},
+        ticks:{callback: v=>'৳'+v.toLocaleString()}
+      }
+    }
+  }
+});
+{% endif %}
+</script>
+{% endblock %}

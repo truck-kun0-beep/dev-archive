@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BLOCKS — UI Component Library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════
+       TOP BAR
+  ══════════════════════════════════════ -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <span class="logo">BLOCKS<span class="logo-dot">.</span></span>
+      <span class="logo-sub">UI Library v1.0</span>
+    </div>
+    <div class="topbar-right">
+      <button class="theme-btn" id="themeBtn">
+        <i class="fas fa-circle-half-stroke"></i>
+        <span id="themeLabel">Light</span>
+      </button>
+      <a href="#" class="topbar-link"><i class="fab fa-github"></i> GitHub</a>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════
+       LAYOUT WRAPPER
+  ══════════════════════════════════════ -->
+  <div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <button class="sidebar-toggle" id="sidebarToggle">
+        <i class="fas fa-bars"></i>
+      </button>
+
+      <nav class="sidebar-nav">
+        <div class="nav-group">
+          <span class="nav-group-label">Foundations</span>
+          <a href="#colors"     class="slink active"><i class="fas fa-palette"></i> Colors</a>
+          <a href="#typography" class="slink"><i class="fas fa-font"></i> Typography</a>
+        </div>
+        <div class="nav-group">
+          <span class="nav-group-label">Components</span>
+          <a href="#buttons"  class="slink"><i class="fas fa-hand-pointer"></i> Buttons</a>
+          <a href="#badges"   class="slink"><i class="fas fa-tag"></i> Badges</a>
+          <a href="#alerts"   class="slink"><i class="fas fa-bell"></i> Alerts</a>
+          <a href="#cards"    class="slink"><i class="fas fa-square"></i> Cards</a>
+          <a href="#forms"    class="slink"><i class="fas fa-pen-to-square"></i> Forms</a>
+          <a href="#modals"   class="slink"><i class="fas fa-window-maximize"></i> Modals</a>
+          <a href="#toasts"   class="slink"><i class="fas fa-message"></i> Toasts</a>
+          <a href="#loaders"  class="slink"><i class="fas fa-spinner"></i> Loaders</a>
+          <a href="#tooltips" class="slink"><i class="fas fa-comment-dots"></i> Tooltips</a>
+          <a href="#progress" class="slink"><i class="fas fa-bars-progress"></i> Progress</a>
+          <a href="#avatars"  class="slink"><i class="fas fa-user-circle"></i> Avatars</a>
+          <a href="#toggles"  class="slink"><i class="fas fa-toggle-on"></i> Toggles</a>
+          <a href="#tabs"     class="slink"><i class="fas fa-table-columns"></i> Tabs</a>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+      <!-- HERO -->
+      <section class="lib-hero">
+        <div class="lib-hero-tag">Open Source · Pure HTML & CSS</div>
+        <h1 class="lib-hero-title">Build faster.<br/>Look better.</h1>
+        <p class="lib-hero-desc">A collection of handcrafted, copy-paste ready UI components. No frameworks. No dependencies. Just clean HTML and CSS.</p>
+        <div class="lib-hero-stats">
+          <div class="hero-stat"><span>13</span> Components</div>
+          <div class="hero-stat"><span>0</span> Dependencies</div>
+          <div class="hero-stat"><span>100%</span> Free</div>
+        </div>
+      </section>
+
+      <!-- ── COLORS ─────────────────────── -->
+      <section class="comp-section" id="colors">
+        <div class="comp-header">
+          <h2>Colors</h2>
+          <p>Core color tokens used across all components.</p>
+        </div>
+        <div class="preview">
+          <div class="color-grid">
+            <div class="color-swatch" style="--sw:#6366f1"><div class="sw-box"></div><span>Primary<br/>#6366f1</span></div>
+            <div class="color-swatch" style="--sw:#22d3ee"><div class="sw-box"></div><span>Accent<br/>#22d3ee</span></div>
+            <div class="color-swatch" style="--sw:#f43f5e"><div class="sw-box"></div><span>Danger<br/>#f43f5e</span></div>
+            <div class="color-swatch" style="--sw:#22c55e"><div class="sw-box"></div><span>Success<br/>#22c55e</span></div>
+            <div class="color-swatch" style="--sw:#f59e0b"><div class="sw-box"></div><span>Warning<br/>#f59e0b</span></div>
+            <div class="color-swatch" style="--sw:#94a3b8"><div class="sw-box"></div><span>Muted<br/>#94a3b8</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── TYPOGRAPHY ─────────────────── -->
+      <section class="comp-section" id="typography">
+        <div class="comp-header">
+          <h2>Typography</h2>
+          <p>Heading and body text scale.</p>
+        </div>
+        <div class="preview">
+          <div class="type-scale">
+            <div class="type-row"><span class="type-label">H1 / 3rem</span><p class="t-h1">Display Heading</p></div>
+            <div class="type-row"><span class="type-label">H2 / 2rem</span><p class="t-h2">Section Title</p></div>
+            <div class="type-row"><span class="type-label">H3 / 1.4rem</span><p class="t-h3">Card Heading</p></div>
+            <div class="type-row"><span class="type-label">Body / 1rem</span><p class="t-body">The quick brown fox jumps over the lazy dog.</p></div>
+            <div class="type-row"><span class="type-label">Small / .85rem</span><p class="t-small">Helper text, captions, and metadata.</p></div>
+            <div class="type-row"><span class="type-label">Mono / 1rem</span><p class="t-mono">const hello = "world";</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── BUTTONS ────────────────────── -->
+      <section class="comp-section" id="buttons">
+        <div class="comp-header">
+          <h2>Buttons</h2>
+          <p>All variants, sizes, and states.</p>
+        </div>
+
+        <div class="comp-label">Variants</div>
+        <div class="preview">
+          <div class="preview-row wrap">
+            <button class="bl-btn bl-btn-primary">Primary</button>
+            <button class="bl-btn bl-btn-secondary">Secondary</button>
+            <button class="bl-btn bl-btn-outline">Outline</button>
+            <button class="bl-btn bl-btn-ghost">Ghost</button>
+            <button class="bl-btn bl-btn-danger">Danger</button>
+            <button class="bl-btn bl-btn-success">Success</button>
+          </div>
+        </div>
+        <div class="code-block"><button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button><pre><code>&lt;button class="bl-btn bl-btn-primary"&gt;Primary&lt;/button&gt;
+&lt;button class="bl-btn bl-btn-secondary"&gt;Secondary&lt;/button&gt;
+&lt;button class="bl-btn bl-btn-outline"&gt;Outline&lt;/button&gt;
+&lt;button class="bl-btn bl-btn-ghost"&gt;Ghost&lt;/button&gt;
+&lt;button class="bl-btn bl-btn-danger"&gt;Danger&lt;/button&gt;
+&lt;button class="bl-btn bl-btn-success"&gt;Success&lt;/button&gt;</code></pre></div>
+
+        <div class="comp-label">Sizes</div>
+        <div class="preview">
+          <div class="preview-row wrap" style="align-items:center">
+            <button class="bl-btn bl-btn-primary bl-btn-sm">Small</button>
+            <button class="bl-btn bl-btn-primary">Default</button>
+            <button class="bl-btn bl-btn-primary bl-btn-lg">Large</button>
+          </div>
+        </div>
+
+        <div class="comp-label">With Icons</div>
+        <div class="preview">
+          <div class="preview-row wrap">
+            <button class="bl-btn bl-btn-primary"><i class="fas fa-download"></i> Download</button>
+            <button class="bl-btn bl-btn-outline"><i class="fab fa-github"></i> GitHub</button>
+            <button class="bl-btn bl-btn-danger"><i class="fas fa-trash"></i> Delete</button>
+            <button class="bl-btn bl-btn-success"><i class="fas fa-check"></i> Confirm</button>
+          </div>
+        </div>
+
+        <div class="comp-label">States</div>
+        <div class="preview">
+          <div class="preview-row wrap">
+            <button class="bl-btn bl-btn-primary" disabled>Disabled</button>
+            <button class="bl-btn bl-btn-primary bl-btn-loading"><span class="btn-spinner"></span> Loading</button>
+            <button class="bl-btn bl-btn-primary bl-btn-icon"><i class="fas fa-heart"></i></button>
+            <button class="bl-btn bl-btn-outline bl-btn-icon"><i class="fas fa-share-nodes"></i></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── BADGES ─────────────────────── -->
+      <section class="comp-section" id="badges">
+        <div class="comp-header">
+          <h2>Badges</h2>
+          <p>Labels, tags, and status indicators.</p>
+        </div>
+        <div class="preview">
+          <div class="preview-row wrap" style="align-items:center">
+            <span class="bl-badge bl-badge-primary">Primary</span>
+            <span class="bl-badge bl-badge-accent">Accent</span>
+            <span class="bl-badge bl-badge-success">Success</span>
+            <span class="bl-badge bl-badge-danger">Danger</span>
+            <span class="bl-badge bl-badge-warning">Warning</span>
+            <span class="bl-badge bl-badge-muted">Muted</span>
+          </div>
+          <div class="preview-row wrap" style="align-items:center; margin-top:1rem;">
+            <span class="bl-badge bl-badge-primary bl-badge-outline">Outline</span>
+            <span class="bl-badge bl-badge-success bl-badge-outline">Success</span>
+            <span class="bl-badge bl-badge-danger bl-badge-outline">Danger</span>
+            <span class="bl-badge bl-badge-dot bl-badge-success"><span class="badge-dot"></span>Online</span>
+            <span class="bl-badge bl-badge-dot bl-badge-danger"><span class="badge-dot"></span>Offline</span>
+            <span class="bl-badge bl-badge-dot bl-badge-warning"><span class="badge-dot"></span>Away</span>
+          </div>
+        </div>
+        <div class="code-block"><button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button><pre><code>&lt;span class="bl-badge bl-badge-primary"&gt;Primary&lt;/span&gt;
+&lt;span class="bl-badge bl-badge-success"&gt;Success&lt;/span&gt;
+&lt;span class="bl-badge bl-badge-danger"&gt;Danger&lt;/span&gt;
+
+&lt;!-- With dot indicator --&gt;
+&lt;span class="bl-badge bl-badge-dot bl-badge-success"&gt;
+  &lt;span class="badge-dot"&gt;&lt;/span&gt;Online
+&lt;/span&gt;</code></pre></div>
+      </section>
+
+      <!-- ── ALERTS ─────────────────────── -->
+      <section class="comp-section" id="alerts">
+        <div class="comp-header">
+          <h2>Alerts</h2>
+          <p>Informational banners and notifications.</p>
+        </div>
+        <div class="preview">
+          <div style="display:flex;flex-direction:column;gap:0.75rem;">
+            <div class="bl-alert bl-alert-info"><i class="fas fa-circle-info"></i><div><strong>Info</strong> — This is an informational message for the user.</div><button class="alert-close" onclick="this.parentElement.remove()"><i class="fas fa-xmark"></i></button></div>
+            <div class="bl-alert bl-alert-success"><i class="fas fa-circle-check"></i><div><strong>Success</strong> — Your changes were saved successfully.</div><button class="alert-close" onclick="this.parentElement.remove()"><i class="fas fa-xmark"></i></button></div>
+            <div class="bl-alert bl-alert-warning"><i class="fas fa-triangle-exclamation"></i><div><strong>Warning</strong> — Please review before you continue.</div><button class="alert-close" onclick="this.parentElement.remove()"><i class="fas fa-xmark"></i></button></div>
+            <div class="bl-alert bl-alert-danger"><i class="fas fa-circle-xmark"></i><div><strong>Error</strong> — Something went wrong. Please try again.</div><button class="alert-close" onclick="this.parentElement.remove()"><i class="fas fa-xmark"></i></button></div>
+          </div>
+        </div>
+        <div class="code-block"><button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button><pre><code>&lt;div class="bl-alert bl-alert-info"&gt;
+  &lt;i class="fas fa-circle-info"&gt;&lt;/i&gt;
+  &lt;div&gt;&lt;strong&gt;Info&lt;/strong&gt; — Message here.&lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+      </section>
+
+      <!-- ── CARDS ──────────────────────── -->
+      <section class="comp-section" id="cards">
+        <div class="comp-header">
+          <h2>Cards</h2>
+          <p>Content containers in different layouts.</p>
+        </div>
+
+        <div class="comp-label">Basic Card</div>
+        <div class="preview">
+          <div class="card-demo-grid">
+            <div class="bl-card">
+              <div class="bl-card-img"><i class="fas fa-code"></i></div>
+              <div class="bl-card-body">
+                <span class="bl-badge bl-badge-accent" style="margin-bottom:.5rem;">Web</span>
+                <h3 class="bl-card-title">Portfolio Website</h3>
+                <p class="bl-card-text">A clean, responsive personal portfolio built with HTML and CSS.</p>
+                <div class="bl-card-footer">
+                  <button class="bl-btn bl-btn-primary bl-btn-sm">View</button>
+                  <button class="bl-btn bl-btn-ghost bl-btn-sm"><i class="fab fa-github"></i></button>
+                </div>
+              </div>
+            </div>
+
+            <div class="bl-card bl-card-horizontal">
+              <div class="bl-card-img-sm"><i class="fas fa-layer-group"></i></div>
+              <div class="bl-card-body">
+                <h3 class="bl-card-title">Horizontal Card</h3>
+                <p class="bl-card-text">A side-by-side layout for compact content display.</p>
+                <button class="bl-btn bl-btn-outline bl-btn-sm">Learn More</button>
+              </div>
+            </div>
+
+            <div class="bl-card bl-card-profile">
+              <div class="profile-avatar">JB</div>
+              <h3>Jubayer</h3>
+              <p>CSE Student · Developer</p>
+              <div class="profile-socials">
+                <a href="#"><i class="fab fa-github"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-x-twitter"></i></a>
+              </div>
+              <button class="bl-btn bl-btn-primary bl-btn-sm" style="width:100%;justify-content:center;">Follow</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── FORMS ──────────────────────── -->
+      <section class="comp-section" id="forms">
+        <div class="comp-header">
+          <h2>Forms</h2>
+          <p>Input fields, selects, checkboxes and more.</p>
+        </div>
+        <div class="preview">
+          <div class="form-demo">
+
+            <div class="form-demo-row">
+              <!-- Text input -->
+              <div class="bl-form-group">
+                <label class="bl-label">Text Input</label>
+                <input type="text" class="bl-input" placeholder="Enter your name" />
+              </div>
+              <!-- Success input -->
+              <div class="bl-form-group">
+                <label class="bl-label">Success State</label>
+                <input type="text" class="bl-input bl-input-success" value="jubayer@email.com" />
+                <span class="bl-hint success"><i class="fas fa-check"></i> Looks good!</span>
+              </div>
+              <!-- Error input -->
+              <div class="bl-form-group">
+                <label class="bl-label">Error State</label>
+                <input type="text" class="bl-input bl-input-error" value="abc" />
+                <span class="bl-hint error"><i class="fas fa-xmark"></i> Invalid email format.</span>
+              </div>
+            </div>
+
+            <div class="form-demo-row">
+              <!-- Textarea -->
+              <div class="bl-form-group" style="grid-column:span 2">
+                <label class="bl-label">Textarea</label>
+                <textarea class="bl-input bl-textarea" placeholder="Write something..."></textarea>
+              </div>
+              <!-- Select -->
+              <div class="bl-form-group">
+                <label class="bl-label">Select</label>
+                <select class="bl-input bl-select">
+                  <option>Choose an option</option>
+                  <option>HTML & CSS</option>
+                  <option>JavaScript</option>
+                  <option>Python</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-demo-row" style="align-items:center">
+              <!-- Checkbox -->
+              <div class="bl-form-group">
+                <label class="bl-check"><input type="checkbox" checked /><span class="check-box"></span> Accept Terms</label>
+                <label class="bl-check"><input type="checkbox" /><span class="check-box"></span> Subscribe to updates</label>
+              </div>
+              <!-- Radio -->
+              <div class="bl-form-group">
+                <label class="bl-radio"><input type="radio" name="r" checked /><span class="radio-dot"></span> Option A</label>
+                <label class="bl-radio"><input type="radio" name="r" /><span class="radio-dot"></span> Option B</label>
+              </div>
+            </div>
+
+          </div>
+        </div>
+        <div class="code-block"><button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button><pre><code>&lt;div class="bl-form-group"&gt;
+  &lt;label class="bl-label"&gt;Label&lt;/label&gt;
+  &lt;input type="text" class="bl-input" placeholder="Placeholder" /&gt;
+&lt;/div&gt;
+
+&lt;!-- Error state --&gt;
+&lt;input type="text" class="bl-input bl-input-error" /&gt;
+&lt;span class="bl-hint error"&gt;Error message&lt;/span&gt;
+
+&lt;!-- Checkbox --&gt;
+&lt;label class="bl-check"&gt;
+  &lt;input type="checkbox" /&gt;
+  &lt;span class="check-box"&gt;&lt;/span&gt; Label
+&lt;/label&gt;</code></pre></div>
+      </section>
+
+      <!-- ── MODALS ─────────────────────── -->
+      <section class="comp-section" id="modals">
+        <div class="comp-header">
+          <h2>Modals</h2>
+          <p>Dialog overlays for focused interactions.</p>
+        </div>
+        <div class="preview">
+          <div class="preview-row wrap">
+            <button class="bl-btn bl-btn-primary" onclick="openModal('modal-basic')">Open Modal</button>
+            <button class="bl-btn bl-btn-danger" onclick="openModal('modal-confirm')">Confirm Dialog</button>
+          </div>
+        </div>
+        <div class="code-block"><button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button><pre><code>&lt;div class="bl-modal-overlay" id="myModal"&gt;
+  &lt;div class="bl-modal"&gt;
+    &lt;div class="bl-modal-header"&gt;
+      &lt;h3&gt;Title&lt;/h3&gt;
+      &lt;button onclick="closeModal('myModal')"&gt;&amp;times;&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class="bl-modal-body"&gt;Content here.&lt;/div&gt;
+    &lt;div class="bl-modal-footer"&gt;
+      &lt;button class="bl-btn bl-btn-ghost"&gt;Cancel&lt;/button&gt;
+      &lt;button class="bl-btn bl-btn-primary"&gt;Confirm&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+      </section>
+
+      <!-- ── TOASTS ─────────────────────── -->
+      <section class="comp-section" id="toasts">
+        <div class="comp-header">
+          <h2>Toasts</h2>
+          <p>Brief notification messages.</p>
+        </div>
+        <div class="preview">
+          <div class="preview-row wrap">
+            <button class="bl-btn bl-btn-primary"  onclick="showToast('success')">Success Toast</button>
+            <button class="bl-btn bl-btn-danger"   onclick="showToast('error')">Error Toast</button>
+            <button class="bl-btn bl-btn-secondary" onclick="showToast('info')">Info Toast</button>
+            <button class="bl-btn bl-btn-outline"  onclick="showToast('warning')">Warning Toast</button>
+          </div>
+        </div>
+        <div class="code-block"><button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button><pre><code>&lt;div class="bl-toast bl-toast-success" id="toast"&gt;
+  &lt;i class="fas fa-check"&gt;&lt;/i&gt;
+  &lt;span&gt;Saved successfully!&lt;/span&gt;
+&lt;/div&gt;</code></pre></div>
+      </section>
+
+      <!-- ── LOADERS ────────────────────── -->
+      <section class="comp-section" id="loaders">
+        <div class="comp-header">
+          <h2>Loaders</h2>
+          <p>Spinners and skeleton screens.</p>
+        </div>
+        <div class="preview">
+          <div class="preview-row wrap" style="align-items:center; gap:2rem;">
+            <div class="bl-spinner"></div>
+            <div class="bl-spinner bl-spinner-sm"></div>
+            <div class="bl-spinner bl-spinner-accent"></div>
+            <div class="bl-dots"><span></span><span></span><span></span></div>
+            <div class="bl-pulse-ring"></div>
+          </div>
+          <div style="margin-top:1.5rem;">
+            <div class="bl-skeleton-card">
+              <div class="skel skel-img"></div>
+              <div class="skel-body">
+                <div class="skel skel-title"></div>
+                <div class="skel skel-line"></div>
+                <div class="skel skel-line short"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="code-block"><button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button><pre><code>&lt;!-- Spinner --&gt;
+&lt;div class="bl-spinner"&gt;&lt;/div&gt;
+
+&lt;!-- Dot loader --&gt;
+&lt;div class="bl-dots"&gt;
+  &lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;!-- Skeleton --&gt;
+&lt;div class="skel skel-title"&gt;&lt;/div&gt;
+&lt;div class="skel skel-line"&gt;&lt;/div&gt;</code></pre></div>
+      </section>
+
+      <!-- ── TOOLTIPS ───────────────────── -->
+      <section class="comp-section" id="tooltips">
+        <div class="comp-header">
+          <h2>Tooltips</h2>
+          <p>Hover-triggered contextual hints. CSS only.</p>
+        </div>
+        <div class="preview">
+          <div class="preview-row wrap" style="padding: 2rem 0;">
+            <span class="bl-tooltip" data-tip="This is a tooltip!"><button class="bl-btn bl-btn-outline">Hover me (top)</button></span>
+            <span class="bl-tooltip bl-tooltip-bottom" data-tip="Bottom tooltip"><button class="bl-btn bl-btn-outline">Hover (bottom)</button></span>
+            <span class="bl-tooltip bl-tooltip-right" data-tip="Right side"><button class="bl-btn bl-btn-outline">Hover (right)</button></span>
+          </div>
+        </div>
+        <div class="code-block"><button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button><pre><code>&lt;span class="bl-tooltip" data-tip="Tooltip text"&gt;
+  &lt;button&gt;Hover me&lt;/button&gt;
+&lt;/span&gt;
+
+&lt;!-- Bottom tooltip --&gt;
+&lt;span class="bl-tooltip bl-tooltip-bottom" data-tip="Bottom"&gt;
+  &lt;button&gt;Hover me&lt;/button&gt;
+&lt;/span&gt;</code></pre></div>
+      </section>
+
+      <!-- ── PROGRESS ───────────────────── -->
+      <section class="comp-section" id="progress">
+        <div class="comp-header">
+          <h2>Progress</h2>
+          <p>Progress bars and step indicators.</p>
+        </div>
+        <div class="preview">
+          <div style="display:flex;flex-direction:column;gap:1.25rem;">
+            <div>
+              <div class="bl-progress-label"><span>HTML & CSS</span><span>90%</span></div>
+              <div class="bl-progress"><div class="bl-progress-fill primary" style="width:90%"></div></div>
+            </div>
+            <div>
+              <div class="bl-progress-label"><span>JavaScript</span><span>70%</span></div>
+              <div class="bl-progress"><div class="bl-progress-fill accent" style="width:70%"></div></div>
+            </div>
+            <div>
+              <div class="bl-progress-label"><span>Python</span><span>55%</span></div>
+              <div class="bl-progress"><div class="bl-progress-fill success" style="width:55%"></div></div>
+            </div>
+            <div>
+              <div class="bl-progress-label"><span>Striped</span><span>75%</span></div>
+              <div class="bl-progress"><div class="bl-progress-fill striped" style="width:75%"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="code-block"><button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button><pre><code>&lt;div class="bl-progress-label"&gt;
+  &lt;span&gt;Skill&lt;/span&gt;&lt;span&gt;80%&lt;/span&gt;
+&lt;/div&gt;
+&lt;div class="bl-progress"&gt;
+  &lt;div class="bl-progress-fill primary" style="width:80%"&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+      </section>
+
+      <!-- ── AVATARS ────────────────────── -->
+      <section class="comp-section" id="avatars">
+        <div class="comp-header">
+          <h2>Avatars</h2>
+          <p>User profile images and initials.</p>
+        </div>
+        <div class="preview">
+          <div class="preview-row wrap" style="align-items:center; gap:1.25rem;">
+            <div class="bl-avatar bl-avatar-xl">JB</div>
+            <div class="bl-avatar bl-avatar-lg">AB</div>
+            <div class="bl-avatar">CD</div>
+            <div class="bl-avatar bl-avatar-sm">EF</div>
+            <div class="bl-avatar bl-avatar-accent">GH</div>
+            <div class="bl-avatar bl-avatar-success">IJ</div>
+            <div class="bl-avatar bl-avatar-online">KL</div>
+            <div class="bl-avatar bl-avatar-offline">MN</div>
+          </div>
+          <div class="preview-row" style="margin-top:1.25rem;">
+            <div class="bl-avatar-group">
+              <div class="bl-avatar">A1</div>
+              <div class="bl-avatar bl-avatar-accent">B2</div>
+              <div class="bl-avatar bl-avatar-success">C3</div>
+              <div class="bl-avatar bl-avatar-muted">+5</div>
+            </div>
+          </div>
+        </div>
+        <div class="code-block"><button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button><pre><code>&lt;div class="bl-avatar"&gt;JB&lt;/div&gt;
+&lt;div class="bl-avatar bl-avatar-online"&gt;JB&lt;/div&gt;
+
+&lt;!-- Avatar group --&gt;
+&lt;div class="bl-avatar-group"&gt;
+  &lt;div class="bl-avatar"&gt;A1&lt;/div&gt;
+  &lt;div class="bl-avatar"&gt;B2&lt;/div&gt;
+  &lt;div class="bl-avatar bl-avatar-muted"&gt;+5&lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+      </section>
+
+      <!-- ── TOGGLES ────────────────────── -->
+      <section class="comp-section" id="toggles">
+        <div class="comp-header">
+          <h2>Toggles</h2>
+          <p>Switch and toggle inputs.</p>
+        </div>
+        <div class="preview">
+          <div style="display:flex;flex-direction:column;gap:1rem;">
+            <label class="bl-toggle"><input type="checkbox" checked /><span class="toggle-track"><span class="toggle-thumb"></span></span><span>Dark Mode</span></label>
+            <label class="bl-toggle"><input type="checkbox" /><span class="toggle-track"><span class="toggle-thumb"></span></span><span>Notifications</span></label>
+            <label class="bl-toggle"><input type="checkbox" checked /><span class="toggle-track toggle-accent"><span class="toggle-thumb"></span></span><span>Auto Save</span></label>
+            <label class="bl-toggle"><input type="checkbox" disabled /><span class="toggle-track"><span class="toggle-thumb"></span></span><span class="muted-text">Disabled</span></label>
+          </div>
+        </div>
+        <div class="code-block"><button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button><pre><code>&lt;label class="bl-toggle"&gt;
+  &lt;input type="checkbox" /&gt;
+  &lt;span class="toggle-track"&gt;
+    &lt;span class="toggle-thumb"&gt;&lt;/span&gt;
+  &lt;/span&gt;
+  &lt;span&gt;Label&lt;/span&gt;
+&lt;/label&gt;</code></pre></div>
+      </section>
+
+      <!-- ── TABS ───────────────────────── -->
+      <section class="comp-section" id="tabs">
+        <div class="comp-header">
+          <h2>Tabs</h2>
+          <p>Tabbed navigation panels.</p>
+        </div>
+        <div class="preview">
+          <div class="bl-tabs">
+            <div class="bl-tab-list">
+              <button class="bl-tab active" onclick="switchTab(this,'t1')">Overview</button>
+              <button class="bl-tab" onclick="switchTab(this,'t2')">Details</button>
+              <button class="bl-tab" onclick="switchTab(this,'t3')">Settings</button>
+            </div>
+            <div class="bl-tab-panels">
+              <div class="bl-tab-panel active" id="t1">
+                <p>This is the <strong>Overview</strong> tab content. You can put any HTML here.</p>
+              </div>
+              <div class="bl-tab-panel" id="t2">
+                <p>This is the <strong>Details</strong> tab content. Perfect for secondary info.</p>
+              </div>
+              <div class="bl-tab-panel" id="t3">
+                <p>This is the <strong>Settings</strong> tab content. Configure your options here.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="code-block"><button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button><pre><code>&lt;div class="bl-tabs"&gt;
+  &lt;div class="bl-tab-list"&gt;
+    &lt;button class="bl-tab active" onclick="switchTab(this,'t1')"&gt;Tab 1&lt;/button&gt;
+    &lt;button class="bl-tab" onclick="switchTab(this,'t2')"&gt;Tab 2&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class="bl-tab-panels"&gt;
+    &lt;div class="bl-tab-panel active" id="t1"&gt;Content 1&lt;/div&gt;
+    &lt;div class="bl-tab-panel" id="t2"&gt;Content 2&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+      </section>
+
+      <footer class="lib-footer">
+        <p>Built with ❤️ by Jubayer &nbsp;·&nbsp; Pure HTML & CSS &nbsp;·&nbsp; No frameworks</p>
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- MODALS -->
+  <div class="bl-modal-overlay" id="modal-basic" onclick="overlayClose(event,'modal-basic')">
+    <div class="bl-modal">
+      <div class="bl-modal-header">
+        <h3>Modal Title</h3>
+        <button class="modal-close-btn" onclick="closeModal('modal-basic')"><i class="fas fa-xmark"></i></button>
+      </div>
+      <div class="bl-modal-body">
+        <p>This is the modal body. You can put any content here — forms, images, text, anything.</p>
+        <p style="margin-top:.75rem;opacity:.6;font-size:.9rem;">Click outside or press the × to close.</p>
+      </div>
+      <div class="bl-modal-footer">
+        <button class="bl-btn bl-btn-ghost" onclick="closeModal('modal-basic')">Cancel</button>
+        <button class="bl-btn bl-btn-primary" onclick="closeModal('modal-basic')">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="bl-modal-overlay" id="modal-confirm" onclick="overlayClose(event,'modal-confirm')">
+    <div class="bl-modal bl-modal-sm">
+      <div class="bl-modal-header danger-header">
+        <div class="modal-danger-icon"><i class="fas fa-triangle-exclamation"></i></div>
+      </div>
+      <div class="bl-modal-body" style="text-align:center">
+        <h3 style="margin-bottom:.5rem;">Delete Item?</h3>
+        <p style="opacity:.6;font-size:.9rem;">This action cannot be undone. Are you sure?</p>
+      </div>
+      <div class="bl-modal-footer">
+        <button class="bl-btn bl-btn-ghost" onclick="closeModal('modal-confirm')">Cancel</button>
+        <button class="bl-btn bl-btn-danger" onclick="closeModal('modal-confirm')">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}Expenses — ExpenseIQ{% endblock %}
+{% block topbar_title %}Expenses{% endblock %}
+
+{% block content %}
+<div class="flex items-center justify-between mb-4" style="display:flex;align-items:center;justify-content:space-between">
+  <div>
+    <div class="page-title">Expenses</div>
+    <div class="text-muted text-mono" style="font-size:12px;margin-top:2px">
+      {{ all_count }} record(s) · ৳{{ "{:,.2f}".format(subtotal) }} total
+    </div>
+  </div>
+  <button class="btn btn-primary" onclick="openAddModal()">＋ Add Expense</button>
+</div>
+
+<!-- Filter bar -->
+<div class="card mb-4">
+  <form method="get" action="/expenses" class="flex gap-3 items-center" style="flex-wrap:wrap">
+    <div style="flex:1;min-width:180px">
+      <input class="form-input"
+             name="search" value="{{ search }}"
+             placeholder="Search title, category, note…"
+             hx-get="/expenses/search/results"
+             hx-target="#expense-table-body"
+             hx-trigger="keyup changed delay:300ms"
+             hx-swap="outerHTML"
+             hx-include="[name='search']"
+             autocomplete="off">
+    </div>
+    <select class="form-select" name="cat" style="width:150px">
+      <option value="">All Categories</option>
+      {% for c in categories %}
+      <option value="{{ c }}" {% if cat == c %}selected{% endif %}>{{ c }}</option>
+      {% endfor %}
+    </select>
+    <select class="form-select" name="sort" style="width:130px">
+      {% for s in ['date','amount','title','category'] %}
+      <option value="{{ s }}" {% if sort == s %}selected{% endif %}>{{ s|capitalize }}</option>
+      {% endfor %}
+    </select>
+    <select class="form-select" name="order" style="width:120px">
+      <option value="desc" {% if order=='desc' %}selected{% endif %}>Descending</option>
+      <option value="asc"  {% if order=='asc'  %}selected{% endif %}>Ascending</option>
+    </select>
+    <button type="submit" class="btn btn-ghost">Filter</button>
+    <a href="/expenses" class="btn btn-ghost">Reset</a>
+  </form>
+</div>
+
+<!-- Table -->
+<div class="card">
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Title</th>
+          <th>Category</th>
+          <th>Amount</th>
+          <th>Date</th>
+          <th>Note</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="expense-table-body">
+        {% include "partials/expense_rows.html" %}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Pagination -->
+  {% if total_pages > 1 %}
+  <div class="flex gap-2 mt-4" style="padding-top:14px;border-top:1px solid var(--border)">
+    <div class="pagination">
+      {% if page > 1 %}
+      <a href="/expenses?page={{ page-1 }}&sort={{ sort }}&order={{ order }}&search={{ search }}&cat={{ cat }}"
+         class="page-btn">← Prev</a>
+      {% endif %}
+      {% for p in range(1, total_pages+1) %}
+        {% if p == page or (p >= page-2 and p <= page+2) %}
+        <a href="/expenses?page={{ p }}&sort={{ sort }}&order={{ order }}&search={{ search }}&cat={{ cat }}"
+           class="page-btn {% if p == page %}active{% endif %}">{{ p }}</a>
+        {% endif %}
+      {% endfor %}
+      {% if page < total_pages %}
+      <a href="/expenses?page={{ page+1 }}&sort={{ sort }}&order={{ order }}&search={{ search }}&cat={{ cat }}"
+         class="page-btn">Next →</a>
+      {% endif %}
+    </div>
+    <span class="text-muted text-mono" style="font-size:11px;margin-left:auto;align-self:center">
+      Page {{ page }} / {{ total_pages }}
+    </span>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

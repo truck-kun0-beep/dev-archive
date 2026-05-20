@@ -1,0 +1,32 @@
+{% if success is defined and success %}
+<script>showToast("{{ success }}", "success");</script>
+{% endif %}
+{% for exp in expenses %}
+<tr id="row-{{ exp.id }}">
+  <td class="text-mono" style="font-size:11px;color:var(--muted)">{{ exp.id }}</td>
+  <td style="font-weight:600">{{ exp.title }}</td>
+  <td><span class="badge {{ exp.category }}">{{ exp.category }}</span></td>
+  <td class="amount">৳{{ "{:,.2f}".format(exp.amount) }}</td>
+  <td class="text-muted text-mono" style="font-size:12px">{{ exp.date_str }}</td>
+  <td class="text-muted" style="font-size:12px;max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ exp.note }}</td>
+  <td>
+    <div style="display:flex;gap:4px">
+      <button class="btn btn-ghost btn-sm btn-icon"
+              onclick="openEditModal('{{ exp.id }}')"
+              title="Edit">✎</button>
+      <button class="btn btn-danger btn-sm btn-icon"
+              hx-delete="/expenses/{{ exp.id }}"
+              hx-target="#expense-table-body"
+              hx-swap="outerHTML"
+              hx-confirm="Delete '{{ exp.title }}'?"
+              title="Delete">✕</button>
+    </div>
+  </td>
+</tr>
+{% else %}
+<tr>
+  <td colspan="7" style="text-align:center;color:var(--muted);padding:32px">
+    No expenses found.
+  </td>
+</tr>
+{% endfor %}
