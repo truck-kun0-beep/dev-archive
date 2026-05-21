@@ -1,0 +1,133 @@
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Cursed+Timer+ULiL&family=Inter:wght@600;700;800&display=swap');
+
+body {
+    margin: 0;
+    padding: 0;
+    background: #0f172a;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Inter', sans-serif;
+}
+
+.scoreboard-container {
+    background: #111c4e;
+    padding: 40px 60px;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+    text-align: center;
+}
+
+.scoreboard-title {
+    color: white;
+    font-size: 2.5rem;
+    margin-bottom: 35px;
+    letter-spacing: 2px;
+}
+
+.scoreboard {
+    display: flex;
+    gap: 70px;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.team-box {
+    text-align: center;
+}
+
+.team-box h2 {
+    color: #eeeeee;
+    font-size: 2.2rem;
+    margin-bottom: 15px;
+    letter-spacing: 2px;
+}
+
+.score-display {
+    width: 170px;
+    height: 130px;
+    background: #080001;
+    color: #ff4d73;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 5rem;
+    font-family: 'Cursed Timer ULiL', cursive;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: inset 0 0 10px rgba(255, 0, 0, 0.2);
+}
+
+.button-group {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.button-group button {
+    width: 50px;
+    height: 50px;
+    border: 2px solid #9ca3af;
+    background: transparent;
+    color: #dbeafe;
+    font-size: 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.button-group button:hover {
+    background: #1d4ed8;
+    border-color: #60a5fa;
+    transform: translateY(-3px);
+}
+
+.button-group button:active {
+    transform: scale(0.95);
+}
+
+.reset{
+    margin-top: 20px;
+    text-align: center;
+}
+
+.reset button {
+    padding: 10px 20px;
+    display: block;
+    margin: 30px auto 0;
+    border: none;
+    background: #ff4d73;
+    color: white;
+    font-size: 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.reset button:hover {
+    background: #e63946;
+}
+
+.reset button:active {
+    transform: scale(0.95);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .scoreboard {
+        gap: 40px;
+    }
+
+    .score-display {
+        width: 140px;
+        height: 110px;
+        font-size: 4rem;
+    }
+
+    .scoreboard-title {
+        font-size: 2rem;
+    }
+}

@@ -1,0 +1,46 @@
+<html>
+    <head>
+        <link rel="stylesheet" type="text/css" href="style.css">
+        <title>Basketball Scoreboard</title>
+    </head>
+    <div class="scoreboard-container">
+
+    <h1 class="scoreboard-title">BASKETBALL SCOREBOARD</h1>
+
+    <div id="scoreboard" class="scoreboard">
+
+        <div id="team1" class="team-box">
+            <h2>HOME</h2>
+
+            <div class="score-display">
+                <span id="team1-score">0</span>
+            </div>
+
+            <div class="button-group">
+                <button onclick="oneScore('team1')">+1</button>
+                <button onclick="twoScore('team1')">+2</button>
+                <button onclick="threeScore('team1')">+3</button>
+            </div>
+        </div>
+
+        <div id="team2" class="team-box">
+            <h2>AWAY</h2>
+
+            <div class="score-display">
+                <span id="team2-score">0</span>
+            </div>
+
+            <div class="button-group">
+                <button onclick="oneScore('team2')">+1</button>
+                <button onclick="twoScore('team2')">+2</button>
+                <button onclick="threeScore('team2')">+3</button>
+            </div>
+        </div>
+        
+    </div>
+    <div class="reset button">
+            <button onclick="resetScores()">RESET</button>
+        </div>
+    <script src="script.js"></script>
+</div>
+</html>
