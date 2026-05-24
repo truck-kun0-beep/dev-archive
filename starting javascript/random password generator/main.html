@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Random Password Generator</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #111827;
+      color: white;
+    }
+
+    .container {
+      background: #1f2937;
+      padding: 30px;
+      border-radius: 16px;
+      width: 350px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      font-size: 28px;
+    }
+
+    .password-box {
+      background: #374151;
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      cursor: pointer;
+      user-select: none;
+      transition: 0.2s;
+      word-break: break-all;
+    }
+
+    .password-box:hover {
+      background: #4b5563;
+    }
+
+    .copied {
+      color: #22c55e;
+      font-size: 14px;
+      margin-bottom: 15px;
+      height: 18px;
+    }
+
+    button {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 10px;
+      background: #3b82f6;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: #2563eb;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Password Generator</h1>
+
+    <div class="password-box" id="password">
+      Click Generate
+    </div>
+
+    <div class="copied" id="copiedText"></div>
+
+    <button id="generateBtn">Generate Password</button>
+  </div>
+
+  <script>
+    const passwordBox = document.getElementById("password");
+    const generateBtn = document.getElementById("generateBtn");
+    const copiedText = document.getElementById("copiedText");
+
+    function generatePassword(length = 15) {
+      const chars =
+      "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_+";
+
+      const array = new Uint32Array(length);
+
+      crypto.getRandomValues(array);
+
+      let password = "";
+
+      for (let i = 0; i < length; i++) {
+        password += chars[array[i] % chars.length];
+      }
+
+      return password;
+}
+
+    generateBtn.addEventListener("click", () => {
+      const newPassword = generatePassword();
+      passwordBox.textContent = newPassword;
+      copiedText.textContent = "";
+    });
+
+    passwordBox.addEventListener("click", async () => {
+      const password = passwordBox.textContent;
+
+      if (password === "Click Generate") return;
+
+      await navigator.clipboard.writeText(password);
+
+      copiedText.textContent = "Copied to clipboard!";
+      
+      setTimeout(() => {
+        copiedText.textContent = "";
+      }, 2000);
+    });
+  </script>
+
+</body>
+</html>
