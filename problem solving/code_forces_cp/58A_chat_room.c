@@ -11,9 +11,7 @@ int main() {
 
     for (int i=0; i<len && target[ti] != '\0'; i++) {
         if(s[i]==target[ti]) {
-            if (s[i] == target[ti]) {
             ti++;
-            }
         }
     }
 

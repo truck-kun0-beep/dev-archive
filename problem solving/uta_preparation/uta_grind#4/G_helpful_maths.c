@@ -3,7 +3,7 @@
 
 int main() {
     char s[105];
-    scanf("%d", &s);
+    scanf("%s", s);
 
     int c1=0,c2=0,c3=0;;
     int len = strlen(s);
@@ -17,7 +17,7 @@ int main() {
     int first =1;
     for ( int i=0;i<c1; i++) {
         if(!first) printf("+");
-        printf(1);
+        printf("1");
         first = 0;
     }
     for (int i = 0; i < c2; i++) {
