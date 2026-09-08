@@ -1,0 +1,295 @@
+80
+Uttara
+Abdullahpur
+Turag
+Airport
+Khilkhet
+Kuril
+Bashundhara
+Nikunja
+Banani
+Gulshan 2
+Gulshan 1
+Mohakhali
+Tejgaon
+Farmgate
+Karwan Bazar
+Panthapath
+Dhanmondi 27
+Dhanmondi 32
+Dhanmondi Lake
+Kalabagan
+Shahbagh
+Dhaka University
+Nilkhet
+New Market
+Azimpur
+Lalbagh
+Old Dhaka
+Sadarghat
+Chawkbazar
+Kotwali
+Motijheel
+Paltan
+Kakrail
+Moghbazar
+Malibagh
+Rampura
+Badda
+Merul Badda
+Aftabnagar
+Jatrabari
+Sayedabad
+Gulistan
+Naya Paltan
+Banglamotor
+Hatirjheel
+Shantinagar
+Khilgaon
+Basabo
+Mugda
+Demra
+Mirpur 1
+Mirpur 2
+Mirpur 10
+Mirpur 11
+Mirpur 12
+Pallabi
+Kazipara
+Shewrapara
+Agargaon
+Taltola
+Bijoy Sarani
+Kallyanpur
+Shyamoli
+Adabor
+Mohammadpur
+Asad Gate
+Shia Masjid
+Lalmatia
+Rayer Bazar
+Bosila
+Gabtoli
+Technical
+Darus Salam
+Kafrul
+Cantonment
+DOHS
+Baridhara
+Banasree
+Kawran Bazar
+Tejgaon Industrial Area
+213
+Uttara|Abdullahpur|3|8
+Abdullahpur|Uttara|3|8
+Abdullahpur|Turag|4|10
+Turag|Abdullahpur|4|10
+Turag|Airport|5|12
+Airport|Khilkhet|4|10
+Khilkhet|Airport|4|10
+Khilkhet|Kuril|3|8
+Kuril|Khilkhet|3|8
+Kuril|Nikunja|3|8
+Nikunja|Kuril|3|8
+Nikunja|Bashundhara|3|8
+Bashundhara|Nikunja|3|8
+Kuril|Banani|5|12
+Banani|Kuril|5|12
+Banani|Gulshan 2|2|6
+Gulshan 2|Banani|2|6
+Gulshan 2|Gulshan 1|3|8
+Gulshan 1|Gulshan 2|3|8
+Gulshan 1|Mohakhali|3|8
+Mohakhali|Gulshan 1|3|8
+Mohakhali|Tejgaon|3|8
+Tejgaon|Mohakhali|3|8
+Tejgaon|Karwan Bazar|3|8
+Karwan Bazar|Tejgaon|3|8
+Karwan Bazar|Panthapath|2|6
+Panthapath|Karwan Bazar|2|6
+Panthapath|Banglamotor|2|6
+Banglamotor|Panthapath|2|6
+Banglamotor|Shahbagh|2|6
+Shahbagh|Banglamotor|2|6
+Shahbagh|Dhaka University|2|6
+Dhaka University|Shahbagh|2|6
+Dhaka University|Paltan|3|8
+Paltan|Dhaka University|3|8
+Paltan|Motijheel|2|6
+Motijheel|Paltan|2|6
+Motijheel|Gulistan|3|8
+Gulistan|Motijheel|3|8
+Gulistan|Sayedabad|3|8
+Sayedabad|Gulistan|3|8
+Sayedabad|Jatrabari|2|6
+Jatrabari|Sayedabad|2|6
+Jatrabari|Demra|7|16
+Demra|Jatrabari|7|16
+Gulshan 1|Badda|4|10
+Badda|Gulshan 1|4|10
+Badda|Merul Badda|3|8
+Merul Badda|Badda|3|8
+Merul Badda|Aftabnagar|4|10
+Aftabnagar|Merul Badda|4|10
+Aftabnagar|Rampura|4|10
+Rampura|Aftabnagar|4|10
+Rampura|Banasree|3|8
+Banasree|Rampura|3|8
+Banasree|Khilgaon|4|10
+Khilgaon|Banasree|4|10
+Khilgaon|Basabo|3|8
+Basabo|Khilgaon|3|8
+Basabo|Mugda|3|8
+Mugda|Basabo|3|8
+Mugda|Motijheel|4|10
+Motijheel|Mugda|4|10
+Rampura|Malibagh|4|10
+Malibagh|Rampura|4|10
+Malibagh|Moghbazar|3|8
+Moghbazar|Malibagh|3|8
+Moghbazar|Kakrail|3|8
+Kakrail|Moghbazar|3|8
+Kakrail|Paltan|3|8
+Paltan|Kakrail|3|8
+Moghbazar|Hatirjheel|3|8
+Hatirjheel|Moghbazar|3|8
+Hatirjheel|Gulshan 1|5|12
+Gulshan 1|Hatirjheel|5|12
+Farmgate|Tejgaon|3|8
+Tejgaon|Farmgate|3|8
+Farmgate|Bijoy Sarani|2|6
+Bijoy Sarani|Agargaon|3|8
+Agargaon|Bijoy Sarani|3|8
+Agargaon|Taltola|2|6
+Taltola|Agargaon|2|6
+Taltola|Shewrapara|3|8
+Shewrapara|Taltola|3|8
+Shewrapara|Kazipara|2|6
+Kazipara|Shewrapara|2|6
+Kazipara|Mirpur 10|2|6
+Mirpur 10|Kazipara|2|6
+Mirpur 10|Mirpur 11|3|8
+Mirpur 11|Mirpur 10|3|8
+Mirpur 11|Mirpur 12|3|8
+Mirpur 12|Mirpur 11|3|8
+Mirpur 12|Pallabi|3|8
+Pallabi|Mirpur 12|3|8
+Pallabi|Mirpur 10|4|10
+Mirpur 10|Pallabi|4|10
+Mirpur 10|Mirpur 1|5|12
+Mirpur 1|Mirpur 10|5|12
+Mirpur 1|Mirpur 2|3|8
+Mirpur 2|Mirpur 1|3|8
+Mirpur 2|Kallyanpur|3|8
+Kallyanpur|Mirpur 2|3|8
+Kallyanpur|Shyamoli|3|8
+Shyamoli|Kallyanpur|3|8
+Shyamoli|Adabor|3|8
+Adabor|Shyamoli|3|8
+Adabor|Mohammadpur|3|8
+Mohammadpur|Adabor|3|8
+Mohammadpur|Asad Gate|3|8
+Asad Gate|Mohammadpur|3|8
+Asad Gate|Shia Masjid|3|8
+Shia Masjid|Asad Gate|3|8
+Shia Masjid|Dhanmondi 27|3|8
+Dhanmondi 27|Shia Masjid|3|8
+Dhanmondi 27|Dhanmondi 32|2|6
+Dhanmondi 32|Dhanmondi 27|2|6
+Dhanmondi 32|Dhanmondi Lake|3|8
+Dhanmondi Lake|Dhanmondi 32|3|8
+Dhanmondi Lake|Kalabagan|3|8
+Kalabagan|Dhanmondi Lake|3|8
+Kalabagan|Panthapath|3|8
+Panthapath|Kalabagan|3|8
+Mohammadpur|Lalmatia|3|8
+Lalmatia|Mohammadpur|3|8
+Lalmatia|Rayer Bazar|3|8
+Rayer Bazar|Lalmatia|3|8
+Rayer Bazar|Bosila|4|10
+Bosila|Rayer Bazar|4|10
+Bosila|Mohammadpur|5|12
+Mohammadpur|Bosila|5|12
+Dhanmondi 32|New Market|4|10
+New Market|Dhanmondi 32|4|10
+New Market|Nilkhet|2|6
+Nilkhet|New Market|2|6
+Nilkhet|Dhaka University|2|6
+Dhaka University|Nilkhet|2|6
+New Market|Azimpur|3|8
+Azimpur|New Market|3|8
+Azimpur|Lalbagh|3|8
+Lalbagh|Azimpur|3|8
+Lalbagh|Chawkbazar|3|8
+Chawkbazar|Lalbagh|3|8
+Chawkbazar|Old Dhaka|2|6
+Old Dhaka|Chawkbazar|2|6
+Old Dhaka|Sadarghat|3|8
+Sadarghat|Old Dhaka|3|8
+Sadarghat|Kotwali|2|6
+Kotwali|Sadarghat|2|6
+Kotwali|Gulistan|4|10
+Gulistan|Kotwali|4|10
+Old Dhaka|Motijheel|5|12
+Motijheel|Old Dhaka|5|12
+Mirpur 1|Technical|3|8
+Technical|Mirpur 1|3|8
+Technical|Darus Salam|3|8
+Darus Salam|Technical|3|8
+Darus Salam|Kafrul|4|10
+Kafrul|Darus Salam|4|10
+Kafrul|Cantonment|4|10
+Cantonment|Kafrul|4|10
+Cantonment|DOHS|3|8
+DOHS|Cantonment|3|8
+DOHS|Banani|4|10
+Banani|DOHS|4|10
+Cantonment|Agargaon|5|12
+Agargaon|Cantonment|5|12
+Gabtoli|Technical|3|8
+Technical|Gabtoli|3|8
+Gabtoli|Mirpur 1|4|10
+Mirpur 1|Gabtoli|4|10
+Gabtoli|Kallyanpur|4|10
+Kallyanpur|Gabtoli|4|10
+Mirpur 1|Mirpur 2|3|8
+Mirpur 2|Mirpur 1|3|8
+Kallyanpur|Technical|4|10
+Technical|Kallyanpur|4|10
+Shyamoli|Asad Gate|3|8
+Asad Gate|Shyamoli|3|8
+Dhanmondi 27|Farmgate|5|12
+Farmgate|Dhanmondi 27|5|12
+Dhanmondi 32|Shahbagh|5|12
+Shahbagh|Dhanmondi 32|5|12
+Kalabagan|Shahbagh|3|8
+Shahbagh|Kalabagan|3|8
+Azimpur|Shahbagh|4|10
+Shahbagh|Azimpur|4|10
+Airport|Cantonment|5|12
+Cantonment|Airport|5|12
+Khilkhet|Baridhara|4|10
+Baridhara|Khilkhet|4|10
+Baridhara|Gulshan 2|4|10
+Gulshan 2|Baridhara|4|10
+Baridhara|Bashundhara|4|10
+Bashundhara|Baridhara|4|10
+Nikunja|Baridhara|4|10
+Baridhara|Nikunja|4|10
+Banani|DOHS|3|8
+DOHS|Banani|3|8
+Tejgaon|Hatirjheel|4|10
+Hatirjheel|Tejgaon|4|10
+Kawran Bazar|Tejgaon|2|6
+Tejgaon|Kawran Bazar|2|6
+Kawran Bazar|Hatirjheel|4|10
+Hatirjheel|Kawran Bazar|4|10
+Kawran Bazar|Farmgate|3|8
+Farmgate|Kawran Bazar|3|8
+Kawran Bazar|Panthapath|2|6
+Panthapath|Kawran Bazar|2|6
+Paltan|Naya Paltan|1|5
+Kakrail|Shantinagar|2|6
+Shantinagar|Kakrail|2|6
+Tejgaon|Tejgaon Industrial Area|2|6
+Tejgaon Industrial Area|Tejgaon|2|6

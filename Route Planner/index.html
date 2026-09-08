@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Route Planner · Dhaka</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ===================== TOP BAR ===================== -->
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none">
+        <path d="M16 3 C9 3 5 8 5 14c0 9 11 15 11 15s11-6 11-15c0-6-4-11-11-11z" fill="url(#pinGrad)"/>
+        <circle cx="16" cy="14" r="4.5" fill="#0a0e1a"/>
+        <defs>
+          <linearGradient id="pinGrad" x1="5" y1="3" x2="27" y2="29" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#f2ab27"/>
+            <stop offset="1" stop-color="#e0821c"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <div class="brand-text">
+        <span class="brand-title">Smart Route Planner</span>
+        <span class="brand-sub">Dhaka network &middot; C++ Dijkstra engine</span>
+      </div>
+    </div>
+    <div class="status" id="apiStatus">
+      <span class="status-dot" id="statusDot"></span>
+      <span id="statusLabel">Connecting&hellip;</span>
+    </div>
+  </header>
+
+  <div class="layout">
+
+    <!-- ===================== SIDEBAR ===================== -->
+    <aside class="sidebar">
+
+      <nav class="tabs" role="tablist">
+        <button class="tab active" data-tab="route" role="tab" aria-selected="true">Route</button>
+        <button class="tab" data-tab="multistop" role="tab" aria-selected="false">Multi-stop</button>
+        <button class="tab" data-tab="manage" role="tab" aria-selected="false">Manage map</button>
+      </nav>
+
+      <!-- ---------- ROUTE PANEL ---------- -->
+      <section class="panel" id="panel-route" data-panel>
+
+        <div class="field-group">
+          <label class="field-label" for="fromInput">From</label>
+          <div class="autocomplete" data-autocomplete>
+            <span class="field-icon field-icon-start"></span>
+            <input type="text" id="fromInput" class="field-input" placeholder="Search a starting location&hellip;" autocomplete="off">
+            <div class="suggestions" id="fromSuggestions"></div>
+          </div>
+        </div>
+
+        <button class="swap-btn" id="swapBtn" title="Swap from / to" aria-label="Swap from and to">
+          <svg viewBox="0 0 20 20" fill="none"><path d="M6 3v13M6 16l-3.5-3.5M6 16l3.5-3.5M14 17V4M14 4l3.5 3.5M14 4l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+
+        <div class="field-group">
+          <label class="field-label" for="toInput">To</label>
+          <div class="autocomplete" data-autocomplete>
+            <span class="field-icon field-icon-end"></span>
+            <input type="text" id="toInput" class="field-input" placeholder="Search a destination&hellip;" autocomplete="off">
+            <div class="suggestions" id="toSuggestions"></div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">Optimize for</span>
+          <div class="mode-toggle" id="modeToggle">
+            <button class="mode-btn active" data-mode="distance">
+              <svg viewBox="0 0 18 18" fill="none"><path d="M2 15 6 3l3 8 2-5 5 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Shortest
+            </button>
+            <button class="mode-btn" data-mode="time">
+              <svg viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="6.5" stroke="currentColor" stroke-width="1.5"/><path d="M9 5.5V9l2.6 1.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Fastest
+            </button>
+          </div>
+        </div>
+
+        <button class="primary-btn" id="findRouteBtn">
+          <span>Find route</span>
+          <svg viewBox="0 0 18 18" fill="none"><path d="M3 9h11M9 4l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+
+        <div class="results" id="routeResults"></div>
+
+      </section>
+
+      <!-- ---------- MULTI-STOP PANEL ---------- -->
+      <section class="panel hidden" id="panel-multistop" data-panel>
+
+        <div class="field-label">Stops, in order</div>
+        <div class="stop-list" id="stopList"></div>
+        <button class="add-stop-btn" id="addStopBtn">
+          <svg viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          Add stop
+        </button>
+
+        <div class="field-group">
+          <span class="field-label">Optimize for</span>
+          <div class="mode-toggle" id="multiModeToggle">
+            <button class="mode-btn active" data-mode="distance">
+              <svg viewBox="0 0 18 18" fill="none"><path d="M2 15 6 3l3 8 2-5 5 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Shortest
+            </button>
+            <button class="mode-btn" data-mode="time">
+              <svg viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="6.5" stroke="currentColor" stroke-width="1.5"/><path d="M9 5.5V9l2.6 1.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Fastest
+            </button>
+          </div>
+        </div>
+
+        <button class="primary-btn" id="findMultiBtn">
+          <span>Plan trip</span>
+          <svg viewBox="0 0 18 18" fill="none"><path d="M3 9h11M9 4l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+
+        <div class="results" id="multiResults"></div>
+
+      </section>
+
+      <!-- ---------- MANAGE MAP PANEL ---------- -->
+      <section class="panel hidden" id="panel-manage" data-panel>
+
+        <div class="manage-block">
+          <div class="manage-title">Add a location</div>
+          <div class="manage-row">
+            <input type="text" id="newLocationName" class="field-input" placeholder="Location name">
+            <button class="mini-btn" id="addLocationBtn">Add</button>
+          </div>
+        </div>
+
+        <div class="manage-block">
+          <div class="manage-title">Remove a location</div>
+          <div class="manage-row">
+            <input type="text" id="removeLocationName" class="field-input" placeholder="Location name">
+            <button class="mini-btn mini-btn-danger" id="removeLocationBtn">Remove</button>
+          </div>
+        </div>
+
+        <div class="manage-block">
+          <div class="manage-title">Add a road</div>
+          <div class="manage-row">
+            <input type="text" id="roadFrom" class="field-input" placeholder="From">
+          </div>
+          <div class="manage-row">
+            <input type="text" id="roadTo" class="field-input" placeholder="To">
+          </div>
+          <div class="manage-row manage-row-split">
+            <input type="number" id="roadDist" class="field-input" placeholder="Distance (km)" min="1">
+            <input type="number" id="roadTime" class="field-input" placeholder="Time (min)" min="1">
+          </div>
+          <label class="checkbox-row">
+            <input type="checkbox" id="roadTwoWay" checked>
+            <span>Two-way road</span>
+          </label>
+          <button class="mini-btn" id="addRoadBtn">Add road</button>
+        </div>
+
+        <div class="manage-block">
+          <div class="manage-title">Remove a road</div>
+          <div class="manage-row">
+            <input type="text" id="delRoadFrom" class="field-input" placeholder="From">
+          </div>
+          <div class="manage-row">
+            <input type="text" id="delRoadTo" class="field-input" placeholder="To">
+          </div>
+          <label class="checkbox-row">
+            <input type="checkbox" id="delRoadBoth">
+            <span>Remove both directions</span>
+          </label>
+          <button class="mini-btn mini-btn-danger" id="removeRoadBtn">Remove road</button>
+        </div>
+
+        <div class="results" id="manageResults"></div>
+
+      </section>
+
+    </aside>
+
+    <!-- ===================== MAP ===================== -->
+    <main class="map-panel">
+      <div class="map-legend">
+        <div class="legend-item"><span class="legend-swatch legend-node"></span>Location</div>
+        <div class="legend-item"><span class="legend-swatch legend-edge"></span>Road</div>
+        <div class="legend-item"><span class="legend-swatch legend-route"></span>Selected route</div>
+      </div>
+
+      <div class="map-canvas-wrap">
+        <svg id="mapSvg" class="map-svg" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid meet"></svg>
+
+        <div class="map-overlay" id="mapLoading">
+          <div class="spinner"></div>
+          <span>Loading Dhaka network&hellip;</span>
+        </div>
+
+        <div class="map-overlay hidden" id="mapError">
+          <span class="overlay-icon">⚠</span>
+          <span id="mapErrorText">Couldn't reach the C++ backend.</span>
+          <span class="overlay-hint">Make sure route_planner is running on port 8080, then reload.</span>
+        </div>
+
+        <div class="map-empty-hint" id="mapEmptyHint">
+          <span>Pick a <strong>From</strong> and <strong>To</strong> location to see the route light up.</span>
+        </div>
+      </div>
+    </main>
+
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

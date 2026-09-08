@@ -1,0 +1,72 @@
+18
+Uttara
+Airport
+Mirpur 10
+Mirpur 1
+Agargaon
+Farmgate
+Mohakhali
+Gulshan 1
+Banani
+Dhanmondi 32
+Kalabagan
+Shahbagh
+Motijheel
+Paltan
+Jatrabari
+Sadarghat
+New Market
+Panthapath
+52
+Uttara|Airport|8|12
+Airport|Uttara|8|13
+Airport|Mirpur 10|13|22
+Mirpur 10|Airport|13|24
+Uttara|Mirpur 10|11|18
+Mirpur 10|Uttara|11|19
+Mirpur 10|Mirpur 1|4|9
+Mirpur 1|Mirpur 10|4|9
+Mirpur 10|Agargaon|6|11
+Agargaon|Mirpur 10|6|12
+Mirpur 1|Agargaon|5|10
+Agargaon|Mirpur 1|5|11
+Agargaon|Farmgate|5|10
+Farmgate|Agargaon|5|11
+Agargaon|Mohakhali|6|12
+Mohakhali|Agargaon|6|13
+Mohakhali|Banani|3|7
+Banani|Mohakhali|3|7
+Banani|Gulshan 1|3|8
+Gulshan 1|Banani|3|8
+Mohakhali|Gulshan 1|4|9
+Gulshan 1|Mohakhali|4|9
+Mohakhali|Farmgate|4|10
+Farmgate|Mohakhali|4|11
+Farmgate|Panthapath|3|8
+Panthapath|Farmgate|3|8
+Farmgate|Shahbagh|4|10
+Shahbagh|Farmgate|4|10
+Panthapath|Dhanmondi 32|3|9
+Dhanmondi 32|Panthapath|3|9
+Panthapath|Kalabagan|2|6
+Kalabagan|Panthapath|2|6
+Dhanmondi 32|Kalabagan|2|5
+Kalabagan|Dhanmondi 32|2|5
+Kalabagan|New Market|3|8
+New Market|Kalabagan|3|8
+Dhanmondi 32|New Market|3|9
+New Market|Dhanmondi 32|3|9
+Shahbagh|New Market|2|6
+New Market|Shahbagh|2|6
+Shahbagh|Motijheel|5|13
+Motijheel|Shahbagh|5|14
+Shahbagh|Paltan|3|8
+Paltan|Shahbagh|3|8
+Paltan|Motijheel|2|6
+Motijheel|Paltan|2|6
+Motijheel|Jatrabari|6|15
+Jatrabari|Motijheel|6|16
+Motijheel|Sadarghat|4|11
+Sadarghat|Motijheel|4|12
+Paltan|Sadarghat|5|13
+Jatrabari|Sadarghat|5|13
