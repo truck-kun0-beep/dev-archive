@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Field Converter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+<div class="app">
+  <header>
+    <div>
+      <h1>Field Converter</h1>
+      <p>One value, read against every everyday unit at once.</p>
+    </div>
+    <div class="ticks" aria-hidden="true"></div>
+  </header>
+
+  <div class="rig">
+    <div class="field">
+      <label for="value">Value</label>
+      <input type="number" id="value" value="20" step="any">
+    </div>
+    <button id="convert">Convert</button>
+  </div>
+
+  <div class="grid" id="results"></div>
+
+  <footer>Figures are truncated to three decimal places, not rounded.</footer>
+</div>
+
+<script src="script.js" defer></script>
+</body>
+</html>
